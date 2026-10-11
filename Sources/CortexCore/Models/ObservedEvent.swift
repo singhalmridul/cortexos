@@ -15,6 +15,8 @@ public enum EventType: String, Codable, Sendable {
     case screenContext = "screen_context"
     case accessoryChanged = "accessory_changed"
     case clipboardCopy = "clipboard_copy"
+    case systemPresence = "system_presence"
+    case fileDownloaded = "file_downloaded"
 }
 
 public struct UIElementMetadata: Codable, Sendable {

@@ -3,7 +3,14 @@ import CoreGraphics
 import AppKit
 import CortexCore
 
-public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, AccessoryObserverDelegate, ScreenObserverDelegate, ClipboardObserverDelegate {
+public final class ObserverEngine: @unchecked Sendable,
+    EventTapDelegate,
+    AccessoryObserverDelegate,
+    ScreenObserverDelegate,
+    ClipboardObserverDelegate,
+    SystemPresenceDelegate,
+    DownloadsObserverDelegate {
+    
     public static let shared = ObserverEngine()
     
     private let eventTap = EventTapService()
@@ -16,6 +23,8 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
     private let screenObserver = ScreenObserver.shared
     private let clipboardObserver = ClipboardObserver.shared
     private let visualFrameObserver = VisualFrameObserver.shared
+    private let systemPresence = SystemPresenceObserver.shared
+    private let downloadsObserver = DownloadsObserver.shared
     
     private var isRunning: Bool = false
     
@@ -25,6 +34,8 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         self.accessoryObserver.delegate = self
         self.screenObserver.delegate = self
         self.clipboardObserver.delegate = self
+        self.systemPresence.delegate = self
+        self.downloadsObserver.delegate = self
         
         // Listen to flushed debounced actions (e.g. typing bursts, scroll bursts)
         self.debouncer.onActionCommitted = { [weak self] action in
@@ -40,12 +51,14 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
             isRunning = true
             print("🧠 [CortexObserver] Engine active. Vault: \(vaultWriter.vaultURL.path)")
             
-            // Start peripheral, clipboard & on-screen observers
+            // Start peripheral, clipboard, presence, downloads & on-screen observers
             accessoryObserver.start()
             screenObserver.start()
             clipboardObserver.start()
+            systemPresence.start()
+            downloadsObserver.start()
             
-            // Capture initial screen state
+            // Capture initial screen state across displays
             _ = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL, force: true)
             
             // Start background Git sync if configured
@@ -73,6 +86,8 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         accessoryObserver.stop()
         screenObserver.stop()
         clipboardObserver.stop()
+        systemPresence.stop()
+        downloadsObserver.stop()
         gitSync.stopAutoSync()
         isRunning = false
         print("🛑 [CortexObserver] Engine stopped.")
@@ -176,9 +191,40 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
             appName: appName,
             windowTitle: windowTitle,
             element: UIElementMetadata(role: "Clipboard", title: "NSPasteboard"),
-            payload: "Copied Content: \"\(content)\"",
+            payload: "Copied: \"\(content)\"",
             visualAssetPath: visualPath,
             isRedacted: isRedacted
+        )
+        handleCommittedAction(action)
+    }
+    
+    // MARK: - SystemPresenceDelegate (Sleep, Wake, Screen Lock/Unlock)
+    
+    public func didDetectPresenceChange(event: String, details: String) {
+        let action = ObservedAction(
+            eventType: .systemPresence,
+            appName: "macOS System",
+            windowTitle: event,
+            element: UIElementMetadata(role: "Presence", title: event),
+            payload: details,
+            visualAssetPath: nil,
+            isRedacted: false
+        )
+        handleCommittedAction(action)
+    }
+    
+    // MARK: - DownloadsObserverDelegate (File Drop & Download Activity)
+    
+    public func didDetectFileDownload(fileName: String, path: String) {
+        let visualPath = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL)
+        let action = ObservedAction(
+            eventType: .fileDownloaded,
+            appName: "Finder",
+            windowTitle: "Downloads",
+            element: UIElementMetadata(role: "DownloadedFile", title: fileName),
+            payload: "File saved: \(fileName)",
+            visualAssetPath: visualPath,
+            isRedacted: false
         )
         handleCommittedAction(action)
     }

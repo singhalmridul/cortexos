@@ -7,7 +7,7 @@ public final class VisualFrameObserver: @unchecked Sendable {
     
     private let lock = NSLock()
     private var lastCaptureTime: Date = Date.distantPast
-    private let minCaptureInterval: TimeInterval = 3.0 // Limit to at most 1 frame per 3s
+    private let minCaptureInterval: TimeInterval = 3.0
     
     private let dateFormatter: DateFormatter = {
         let df = DateFormatter()
@@ -17,7 +17,7 @@ public final class VisualFrameObserver: @unchecked Sendable {
     
     private init() {}
     
-    /// Captures a lightweight, downscaled snapshot of what is currently visible on the user's screen
+    /// Captures snapshots across ALL active displays (multi-monitor aware)
     public func captureVisualState(vaultURL: URL, force: Bool = false) -> String? {
         lock.lock()
         defer { lock.unlock() }
@@ -27,55 +27,57 @@ public final class VisualFrameObserver: @unchecked Sendable {
             return nil
         }
         
-        guard let mainDisplayImage = CGDisplayCreateImage(CGMainDisplayID()) else {
-            return nil
-        }
+        // 1. Get all active displays
+        var displayCount: UInt32 = 0
+        CGGetActiveDisplayList(0, nil, &displayCount)
+        guard displayCount > 0 else { return nil }
+        
+        var displays = [CGDirectDisplayID](repeating: 0, count: Int(displayCount))
+        CGGetActiveDisplayList(displayCount, &displays, &displayCount)
         
         lastCaptureTime = now
-        
-        // Prepare assets folder: vault/assets/YYYY-MM-DD/
         let dayString = dateFormatter.string(from: now)
         let assetsDir = vaultURL.appendingPathComponent("assets/\(dayString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: assetsDir, withIntermediateDirectories: true)
         
         let timestamp = Int(now.timeIntervalSince1970)
-        let filename = "frame_\(timestamp).jpg"
-        let fileURL = assetsDir.appendingPathComponent(filename)
+        var capturedPaths: [String] = []
         
-        // Downscale image to max width 1280 for compact storage (~40KB)
-        let originalWidth = mainDisplayImage.width
-        let originalHeight = mainDisplayImage.height
-        let targetWidth = min(originalWidth, 1280)
-        let targetHeight = Int(Double(originalHeight) * (Double(targetWidth) / Double(originalWidth)))
-        
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        guard let context = CGContext(
-            data: nil,
-            width: targetWidth,
-            height: targetHeight,
-            bitsPerComponent: 8,
-            bytesPerRow: targetWidth * 4,
-            space: colorSpace,
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else {
-            return nil
+        // 2. Capture each display
+        for (index, displayID) in displays.enumerated() {
+            guard let displayImage = CGDisplayCreateImage(displayID) else { continue }
+            
+            let filename = "frame_\(timestamp)_disp\(index).jpg"
+            let fileURL = assetsDir.appendingPathComponent(filename)
+            
+            // Downscale to max width 1280
+            let originalWidth = displayImage.width
+            let originalHeight = displayImage.height
+            let targetWidth = min(originalWidth, 1280)
+            let targetHeight = Int(Double(originalHeight) * (Double(targetWidth) / Double(originalWidth)))
+            
+            let colorSpace = CGColorSpaceCreateDeviceRGB()
+            guard let context = CGContext(
+                data: nil,
+                width: targetWidth,
+                height: targetHeight,
+                bitsPerComponent: 8,
+                bytesPerRow: targetWidth * 4,
+                space: colorSpace,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ) else { continue }
+            
+            context.interpolationQuality = .medium
+            context.draw(displayImage, in: CGRect(x: 0, y: 0, width: targetWidth, height: targetHeight))
+            
+            guard let resizedImage = context.makeImage() else { continue }
+            let bitmapRep = NSBitmapImageRep(cgImage: resizedImage)
+            guard let jpegData = bitmapRep.representation(using: .jpeg, properties: [.compressionFactor: 0.6]) else { continue }
+            
+            try? jpegData.write(to: fileURL)
+            capturedPaths.append("assets/\(dayString)/\(filename)")
         }
         
-        context.interpolationQuality = .medium
-        context.draw(mainDisplayImage, in: CGRect(x: 0, y: 0, width: targetWidth, height: targetHeight))
-        
-        guard let resizedImage = context.makeImage() else {
-            return nil
-        }
-        
-        let bitmapRep = NSBitmapImageRep(cgImage: resizedImage)
-        guard let jpegData = bitmapRep.representation(using: .jpeg, properties: [.compressionFactor: 0.6]) else {
-            return nil
-        }
-        
-        try? jpegData.write(to: fileURL)
-        
-        // Return relative path for clean Markdown embedding
-        return "assets/\(dayString)/\(filename)"
+        return capturedPaths.joined(separator: ", ")
     }
 }
