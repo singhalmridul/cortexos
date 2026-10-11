@@ -9,7 +9,8 @@ public final class ObserverEngine: @unchecked Sendable,
     ScreenObserverDelegate,
     ClipboardObserverDelegate,
     SystemPresenceDelegate,
-    DownloadsObserverDelegate {
+    DownloadsObserverDelegate,
+    AudioObserverDelegate {
     
     public static let shared = ObserverEngine()
     
@@ -25,6 +26,7 @@ public final class ObserverEngine: @unchecked Sendable,
     private let visualFrameObserver = VisualFrameObserver.shared
     private let systemPresence = SystemPresenceObserver.shared
     private let downloadsObserver = DownloadsObserver.shared
+    private let audioObserver = AudioObserver.shared
     
     private var isRunning: Bool = false
     
@@ -36,6 +38,7 @@ public final class ObserverEngine: @unchecked Sendable,
         self.clipboardObserver.delegate = self
         self.systemPresence.delegate = self
         self.downloadsObserver.delegate = self
+        self.audioObserver.delegate = self
         
         // Listen to flushed debounced actions (e.g. typing bursts, scroll bursts)
         self.debouncer.onActionCommitted = { [weak self] action in
@@ -51,12 +54,13 @@ public final class ObserverEngine: @unchecked Sendable,
             isRunning = true
             print("🧠 [CortexObserver] Engine active. Vault: \(vaultWriter.vaultURL.path)")
             
-            // Start peripheral, clipboard, presence, downloads & on-screen observers
+            // Start peripheral, clipboard, presence, downloads, audio & on-screen observers
             accessoryObserver.start()
             screenObserver.start()
             clipboardObserver.start()
             systemPresence.start()
             downloadsObserver.start()
+            audioObserver.start()
             
             // Capture initial screen state across displays
             _ = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL, force: true)
@@ -88,6 +92,7 @@ public final class ObserverEngine: @unchecked Sendable,
         clipboardObserver.stop()
         systemPresence.stop()
         downloadsObserver.stop()
+        audioObserver.stop()
         gitSync.stopAutoSync()
         isRunning = false
         print("🛑 [CortexObserver] Engine stopped.")
@@ -178,6 +183,24 @@ public final class ObserverEngine: @unchecked Sendable,
             appName: appName,
             windowTitle: windowTitle
         )
+    }
+    
+    // MARK: - AudioObserverDelegate (Microphone & Speaker Speech Transcription)
+    
+    public func didTranscribeSpeech(source: String, text: String, isRedacted: Bool) {
+        let (appName, _, windowTitle) = currentAppContext()
+        let visualPath = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL)
+        
+        let action = ObservedAction(
+            eventType: .audioTranscribed,
+            appName: appName,
+            windowTitle: windowTitle,
+            element: UIElementMetadata(role: "AudioSpeech", title: source),
+            payload: "Spoken Speech: \"\(text)\"",
+            visualAssetPath: visualPath,
+            isRedacted: isRedacted
+        )
+        handleCommittedAction(action)
     }
     
     // MARK: - ClipboardObserverDelegate (Copy / Paste Data Transfer)

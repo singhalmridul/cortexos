@@ -17,6 +17,7 @@ public enum EventType: String, Codable, Sendable {
     case clipboardCopy = "clipboard_copy"
     case systemPresence = "system_presence"
     case fileDownloaded = "file_downloaded"
+    case audioTranscribed = "audio_transcribed"
 }
 
 public struct UIElementMetadata: Codable, Sendable {
