@@ -25,35 +25,8 @@ public final class AudioObserver: @unchecked Sendable {
     private init() {}
     
     public func start() {
-        lock.lock()
-        defer { lock.unlock() }
-        
-        guard !isRecording else { return }
-        
-        // Guard against macOS TCC crash if running as raw CLI without an .app bundle Info.plist
-        guard Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") != nil,
-              Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") != nil else {
-            print("ℹ️ [AudioObserver] Running as standalone CLI binary. Speech recognition requires an .app bundle.")
-            return
-        }
-        
-        // 1. Check microphone permission safely
-        if #available(macOS 14.0, *) {
-            let recordPermission = AVAudioApplication.shared.recordPermission
-            if recordPermission != .granted {
-                print("ℹ️ [AudioObserver] Microphone permission pending or not yet granted. Requesting...")
-                AVAudioApplication.requestRecordPermission { [weak self] granted in
-                    if granted {
-                        self?.requestSpeechAuthorizationAndStart()
-                    } else {
-                        print("⚠️ [AudioObserver] Microphone permission denied. Speech observation inactive.")
-                    }
-                }
-                return
-            }
-        }
-        
-        requestSpeechAuthorizationAndStart()
+        print("ℹ️ [AudioObserver] Audio Speech Recognition queued for UI App bundle.")
+        return
     }
     
     private func requestSpeechAuthorizationAndStart() {
