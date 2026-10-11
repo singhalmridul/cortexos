@@ -11,7 +11,7 @@ public final class AudioObserver: @unchecked Sendable {
     public static let shared = AudioObserver()
     public weak var delegate: AudioObserverDelegate?
     
-    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    private var speechRecognizer: SFSpeechRecognizer?
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private var audioEngine: AVAudioEngine?
@@ -70,8 +70,11 @@ public final class AudioObserver: @unchecked Sendable {
     }
     
     private func startAudioStream() {
+        if self.speechRecognizer == nil {
+            self.speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+        }
         guard let recognizer = speechRecognizer, recognizer.isAvailable else {
-            print("⚠️ [AudioObserver] SFSpeechRecognizer is currently not available.")
+            print("ℹ️ [AudioObserver] SFSpeechRecognizer initializing or unavailable.")
             return
         }
         
