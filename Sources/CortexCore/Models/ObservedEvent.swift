@@ -14,6 +14,7 @@ public enum EventType: String, Codable, Sendable {
     case windowFocused = "window_focused"
     case screenContext = "screen_context"
     case accessoryChanged = "accessory_changed"
+    case clipboardCopy = "clipboard_copy"
 }
 
 public struct UIElementMetadata: Codable, Sendable {
@@ -52,6 +53,7 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
     public let windowTitle: String
     public let element: UIElementMetadata
     public let payload: String?
+    public let visualAssetPath: String?
     public let isRedacted: Bool
     
     public init(
@@ -62,6 +64,7 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
         windowTitle: String,
         element: UIElementMetadata,
         payload: String? = nil,
+        visualAssetPath: String? = nil,
         isRedacted: Bool = false
     ) {
         self.id = id
@@ -71,6 +74,7 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
         self.windowTitle = windowTitle
         self.element = element
         self.payload = payload
+        self.visualAssetPath = visualAssetPath
         self.isRedacted = isRedacted
     }
 }

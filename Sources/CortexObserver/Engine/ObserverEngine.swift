@@ -3,7 +3,7 @@ import CoreGraphics
 import AppKit
 import CortexCore
 
-public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, AccessoryObserverDelegate, ScreenObserverDelegate {
+public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, AccessoryObserverDelegate, ScreenObserverDelegate, ClipboardObserverDelegate {
     public static let shared = ObserverEngine()
     
     private let eventTap = EventTapService()
@@ -14,6 +14,8 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
     private let gitSync = GitSyncEngine.shared
     private let accessoryObserver = AccessoryObserver.shared
     private let screenObserver = ScreenObserver.shared
+    private let clipboardObserver = ClipboardObserver.shared
+    private let visualFrameObserver = VisualFrameObserver.shared
     
     private var isRunning: Bool = false
     
@@ -22,6 +24,7 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         self.eventTap.delegate = self
         self.accessoryObserver.delegate = self
         self.screenObserver.delegate = self
+        self.clipboardObserver.delegate = self
         
         // Listen to flushed debounced actions (e.g. typing bursts, scroll bursts)
         self.debouncer.onActionCommitted = { [weak self] action in
@@ -37,9 +40,13 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
             isRunning = true
             print("🧠 [CortexObserver] Engine active. Vault: \(vaultWriter.vaultURL.path)")
             
-            // Start peripheral & on-screen observers
+            // Start peripheral, clipboard & on-screen observers
             accessoryObserver.start()
             screenObserver.start()
+            clipboardObserver.start()
+            
+            // Capture initial screen state
+            _ = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL, force: true)
             
             // Start background Git sync if configured
             let config = CortexConfig.load()
@@ -65,6 +72,7 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         eventTap.stop()
         accessoryObserver.stop()
         screenObserver.stop()
+        clipboardObserver.stop()
         gitSync.stopAutoSync()
         isRunning = false
         print("🛑 [CortexObserver] Engine stopped.")
@@ -108,12 +116,16 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
             eventType = .mouseClick
         }
         
+        // Capture visual screen frame for key actions
+        let visualPath = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL)
+        
         let action = ObservedAction(
             eventType: eventType,
             appName: appName,
             windowTitle: windowTitle,
             element: element,
             payload: nil,
+            visualAssetPath: visualPath,
             isRedacted: false
         )
         
@@ -153,6 +165,24 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         )
     }
     
+    // MARK: - ClipboardObserverDelegate (Copy / Paste Data Transfer)
+    
+    public func didDetectClipboardCopy(content: String, isRedacted: Bool) {
+        let (appName, _, windowTitle) = currentAppContext()
+        let visualPath = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL)
+        
+        let action = ObservedAction(
+            eventType: .clipboardCopy,
+            appName: appName,
+            windowTitle: windowTitle,
+            element: UIElementMetadata(role: "Clipboard", title: "NSPasteboard"),
+            payload: "Copied Content: \"\(content)\"",
+            visualAssetPath: visualPath,
+            isRedacted: isRedacted
+        )
+        handleCommittedAction(action)
+    }
+    
     // MARK: - AccessoryObserverDelegate (Hardware, Audio I/O, Displays)
     
     public func didDetectAccessoryChange(event: String, details: String) {
@@ -162,6 +192,7 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
             windowTitle: event,
             element: UIElementMetadata(role: "HardwareAccessory", title: event),
             payload: details,
+            visualAssetPath: nil,
             isRedacted: false
         )
         handleCommittedAction(action)
@@ -172,13 +203,16 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
     public func didDetectScreenContextChange(appName: String, bundleId: String?, windowTitle: String, url: String?, focusedElement: UIElementMetadata) {
         if privacy.isAppBlacklisted(bundleId: bundleId, appName: appName) { return }
         
+        let visualPath = visualFrameObserver.captureVisualState(vaultURL: vaultWriter.vaultURL, force: true)
         let payload = url != nil ? "URL: \(url!)" : "Window Title: \(windowTitle)"
+        
         let action = ObservedAction(
             eventType: .screenContext,
             appName: appName,
             windowTitle: windowTitle,
             element: focusedElement,
             payload: payload,
+            visualAssetPath: visualPath,
             isRedacted: false
         )
         handleCommittedAction(action)
@@ -195,6 +229,9 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, Access
         }
         if let payload = action.payload {
             detail += " -> \(payload)"
+        }
+        if let visual = action.visualAssetPath {
+            detail += " [📸 \(visual)]"
         }
         print("[\(timeStr)] [\(action.appName)] \(action.eventType.rawValue.uppercased()) | \(detail)")
     }

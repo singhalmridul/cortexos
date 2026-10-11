@@ -133,6 +133,10 @@ public final class MarkdownVaultWriter: @unchecked Sendable {
             actionMarkdown += "- **Security**: *[Sanitized via Zero-Knowledge Filter]*\n"
         }
         
+        if let assetPath = action.visualAssetPath {
+            actionMarkdown += "- **Visual Snapshot**: ![\(action.eventType.rawValue)](\(assetPath))\n"
+        }
+        
         if let fileHandle = try? FileHandle(forWritingTo: fileURL) {
             fileHandle.seekToEndOfFile()
             if let data = actionMarkdown.data(using: .utf8) {
