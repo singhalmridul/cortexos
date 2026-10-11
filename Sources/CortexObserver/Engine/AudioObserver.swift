@@ -14,7 +14,7 @@ public final class AudioObserver: @unchecked Sendable {
     private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
-    private let audioEngine = AVAudioEngine()
+    private var audioEngine: AVAudioEngine?
     
     private var isRecording = false
     private let lock = NSLock()
@@ -30,10 +30,29 @@ public final class AudioObserver: @unchecked Sendable {
         
         guard !isRecording else { return }
         
-        // Check Speech Recognition authorization
+        // 1. Check microphone permission safely (avoids crash if not granted)
+        if #available(macOS 14.0, *) {
+            let recordPermission = AVAudioApplication.shared.recordPermission
+            if recordPermission != .granted {
+                print("ℹ️ [AudioObserver] Microphone permission pending or not yet granted. Requesting...")
+                AVAudioApplication.requestRecordPermission { [weak self] granted in
+                    if granted {
+                        self?.requestSpeechAuthorizationAndStart()
+                    } else {
+                        print("⚠️ [AudioObserver] Microphone permission denied. Speech observation inactive.")
+                    }
+                }
+                return
+            }
+        }
+        
+        requestSpeechAuthorizationAndStart()
+    }
+    
+    private func requestSpeechAuthorizationAndStart() {
         SFSpeechRecognizer.requestAuthorization { [weak self] authStatus in
             guard authStatus == .authorized else {
-                print("⚠️ [AudioObserver] Speech Recognition permission not authorized.")
+                print("⚠️ [AudioObserver] Speech Recognition permission not authorized (status: \(authStatus.rawValue)).")
                 return
             }
             
@@ -45,17 +64,19 @@ public final class AudioObserver: @unchecked Sendable {
     
     private func startAudioStream() {
         guard let recognizer = speechRecognizer, recognizer.isAvailable else {
-            print("⚠️ [AudioObserver] SFSpeechRecognizer is not available.")
+            print("⚠️ [AudioObserver] SFSpeechRecognizer is currently not available.")
             return
         }
         
-        let node = audioEngine.inputNode
+        let engine = AVAudioEngine()
+        self.audioEngine = engine
+        let node = engine.inputNode
         let recordingFormat = node.outputFormat(forBus: 0)
         
         recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
         guard let request = recognitionRequest else { return }
         
-        // 100% on-device neural engine speech recognition (Zero-cloud, private, zero-latency)
+        // On-device speech recognition via Apple Neural Engine
         if recognizer.supportsOnDeviceRecognition {
             request.requiresOnDeviceRecognition = true
         }
@@ -79,10 +100,10 @@ public final class AudioObserver: @unchecked Sendable {
         }
         
         do {
-            audioEngine.prepare()
-            try audioEngine.start()
+            engine.prepare()
+            try engine.start()
             isRecording = true
-            print("🎙️ [AudioObserver] Real-time audio & meeting speech transcription active (On-Device Neural Engine).")
+            print("🎙️ [AudioObserver] Real-time audio & speech transcription active (On-Device Neural Engine).")
         } catch {
             print("⚠️ [AudioObserver] Failed to start audio engine: \(error.localizedDescription)")
         }
@@ -92,17 +113,18 @@ public final class AudioObserver: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         
-        guard isRecording else { return }
+        guard isRecording, let engine = audioEngine else { return }
         isRecording = false
         
         flushSpokenBuffer()
         
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: 0)
+        engine.stop()
+        engine.inputNode.removeTap(onBus: 0)
         recognitionRequest?.endAudio()
         recognitionRequest = nil
         recognitionTask?.cancel()
         recognitionTask = nil
+        self.audioEngine = nil
     }
     
     private func handlePartialSpeech(_ text: String) {
@@ -114,7 +136,6 @@ public final class AudioObserver: @unchecked Sendable {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             self.speechDebounceTimer?.invalidate()
-            // Flush after 1.8s of speech silence (turn into sentence chunk)
             self.speechDebounceTimer = Timer.scheduledTimer(withTimeInterval: 1.8, repeats: false) { [weak self] _ in
                 self?.flushSpokenBuffer()
             }

@@ -25,7 +25,16 @@ let package = Package(
         .executableTarget(
             name: "CortexObserver",
             dependencies: ["CortexCore"],
-            path: "Sources/CortexObserver"
+            path: "Sources/CortexObserver",
+            exclude: ["Info.plist"],
+            linkerSettings: [
+                .unsafeFlags([
+                    "-Xlinker", "-sectcreate",
+                    "-Xlinker", "__TEXT",
+                    "-Xlinker", "__info_plist",
+                    "-Xlinker", "Sources/CortexObserver/Info.plist"
+                ])
+            ]
         ),
         .testTarget(
             name: "CortexCoreTests",
