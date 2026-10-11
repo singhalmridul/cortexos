@@ -3,7 +3,7 @@ import CoreGraphics
 import AppKit
 import CortexCore
 
-public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
+public final class ObserverEngine: @unchecked Sendable, EventTapDelegate, AccessoryObserverDelegate, ScreenObserverDelegate {
     public static let shared = ObserverEngine()
     
     private let eventTap = EventTapService()
@@ -12,12 +12,16 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
     private let debouncer = SemanticDebouncer()
     private let vaultWriter: MarkdownVaultWriter
     private let gitSync = GitSyncEngine.shared
+    private let accessoryObserver = AccessoryObserver.shared
+    private let screenObserver = ScreenObserver.shared
     
     private var isRunning: Bool = false
     
     public init(customVaultPath: String? = nil) {
         self.vaultWriter = MarkdownVaultWriter(vaultPath: customVaultPath)
         self.eventTap.delegate = self
+        self.accessoryObserver.delegate = self
+        self.screenObserver.delegate = self
         
         // Listen to flushed debounced actions (e.g. typing bursts, scroll bursts)
         self.debouncer.onActionCommitted = { [weak self] action in
@@ -32,6 +36,10 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         if success {
             isRunning = true
             print("🧠 [CortexObserver] Engine active. Vault: \(vaultWriter.vaultURL.path)")
+            
+            // Start peripheral & on-screen observers
+            accessoryObserver.start()
+            screenObserver.start()
             
             // Start background Git sync if configured
             let config = CortexConfig.load()
@@ -55,6 +63,8 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         debouncer.flushTypingBuffer()
         debouncer.flushScrollBuffer()
         eventTap.stop()
+        accessoryObserver.stop()
+        screenObserver.stop()
         gitSync.stopAutoSync()
         isRunning = false
         print("🛑 [CortexObserver] Engine stopped.")
@@ -66,13 +76,11 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         let app = NSWorkspace.shared.frontmostApplication
         let name = app?.localizedName ?? "System"
         let bundleId = app?.bundleIdentifier
-        
-        // Window title can be queried from accessibility
         let windowTitle = "Active Window"
         return (name, bundleId, windowTitle)
     }
     
-    // MARK: - EventTapDelegate
+    // MARK: - EventTapDelegate (Keystrokes & Clicks/Gestures)
     
     public func didCaptureMouseEvent(type: CGEventType, location: CGPoint) {
         let (appName, bundleId, windowTitle) = currentAppContext()
@@ -88,7 +96,17 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         // 3. Inspect UI Element under cursor
         let element = accessibility.elementAt(point: location)
         
-        let eventType: EventType = (type == .rightMouseDown) ? .mouseRightClick : .mouseClick
+        let eventType: EventType
+        switch type {
+        case .rightMouseDown:
+            eventType = .mouseRightClick
+        case .otherMouseDown:
+            eventType = .mouseMiddleClick
+        case .leftMouseDragged:
+            eventType = .mouseDrag
+        default:
+            eventType = .mouseClick
+        }
         
         let action = ObservedAction(
             eventType: eventType,
@@ -133,6 +151,37 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
             appName: appName,
             windowTitle: windowTitle
         )
+    }
+    
+    // MARK: - AccessoryObserverDelegate (Hardware, Audio I/O, Displays)
+    
+    public func didDetectAccessoryChange(event: String, details: String) {
+        let action = ObservedAction(
+            eventType: .accessoryChanged,
+            appName: "Hardware / System",
+            windowTitle: event,
+            element: UIElementMetadata(role: "HardwareAccessory", title: event),
+            payload: details,
+            isRedacted: false
+        )
+        handleCommittedAction(action)
+    }
+    
+    // MARK: - ScreenObserverDelegate (On-Screen Active Windows, URLs & Focus)
+    
+    public func didDetectScreenContextChange(appName: String, bundleId: String?, windowTitle: String, url: String?, focusedElement: UIElementMetadata) {
+        if privacy.isAppBlacklisted(bundleId: bundleId, appName: appName) { return }
+        
+        let payload = url != nil ? "URL: \(url!)" : "Window Title: \(windowTitle)"
+        let action = ObservedAction(
+            eventType: .screenContext,
+            appName: appName,
+            windowTitle: windowTitle,
+            element: focusedElement,
+            payload: payload,
+            isRedacted: false
+        )
+        handleCommittedAction(action)
     }
     
     private func handleCommittedAction(_ action: ObservedAction) {

@@ -5,11 +5,15 @@ public enum EventType: String, Codable, Sendable {
     case mouseClick = "mouse_click"
     case mouseDoubleClick = "mouse_double_click"
     case mouseRightClick = "mouse_right_click"
+    case mouseMiddleClick = "mouse_middle_click"
+    case mouseDrag = "mouse_drag"
     case mouseScroll = "mouse_scroll"
     case textInput = "text_input"
     case keyShortcut = "key_shortcut"
     case appSwitched = "app_switched"
     case windowFocused = "window_focused"
+    case screenContext = "screen_context"
+    case accessoryChanged = "accessory_changed"
 }
 
 public struct UIElementMetadata: Codable, Sendable {

@@ -23,6 +23,8 @@ public final class EventTapService: @unchecked Sendable {
     public func start() -> Bool {
         let mask = (1 << CGEventType.leftMouseDown.rawValue) |
                    (1 << CGEventType.rightMouseDown.rawValue) |
+                   (1 << CGEventType.otherMouseDown.rawValue) |
+                   (1 << CGEventType.leftMouseDragged.rawValue) |
                    (1 << CGEventType.scrollWheel.rawValue) |
                    (1 << CGEventType.keyDown.rawValue)
         
@@ -78,7 +80,7 @@ public final class EventTapService: @unchecked Sendable {
         let location = event.location
         
         switch type {
-        case .leftMouseDown, .rightMouseDown:
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown, .leftMouseDragged:
             delegate?.didCaptureMouseEvent(type: type, location: location)
             
         case .scrollWheel:
