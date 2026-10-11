@@ -29,6 +29,33 @@ if !PermissionManager.isAccessibilityGranted() {
 
 print("\u{001B}[32m✓ Accessibility Privileges Verified.\u{001B}[0m")
 
+import CortexCore
+
+// Check for one-off CLI commands
+if CommandLine.arguments.contains("--sync-now") {
+    print("\u{001B}[36m🔄 Initiating manual GitHub memory synchronization...\u{001B}[0m")
+    let syncEngine = GitSyncEngine.shared
+    let config = CortexConfig.load()
+    if !config.isTokenConfigured {
+        print("\u{001B}[31m❌ GitHub Token not configured.\u{001B}[0m")
+        print("   Please edit .cortex_config.json with your github_token, repo_owner, and repo_name.")
+        exit(1)
+    }
+    
+    let semaphore = DispatchSemaphore(value: 0)
+    Task {
+        let success = await syncEngine.syncNow()
+        if success {
+            print("\u{001B}[32m✓ Sync completed successfully!\u{001B}[0m")
+            exit(0)
+        } else {
+            print("\u{001B}[31m❌ Sync failed. Check terminal output above.\u{001B}[0m")
+            exit(1)
+        }
+    }
+    semaphore.wait()
+}
+
 // Handle graceful termination (Ctrl+C / SIGINT / SIGTERM)
 signal(SIGINT) { _ in
     print("\n\n🛑 Received interrupt signal. Flushing buffers & exiting cleanly...")

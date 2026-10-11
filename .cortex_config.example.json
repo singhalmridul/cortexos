@@ -1,0 +1,9 @@
+{
+  "github_token": "YOUR_GITHUB_PERSONAL_ACCESS_TOKEN",
+  "repo_owner": "YOUR_GITHUB_USERNAME_OR_ORG",
+  "repo_name": "cortex-memory-vault",
+  "branch": "main",
+  "sync_interval_seconds": 300,
+  "vault_path": "~/Documents/CortexVault",
+  "auto_create_repo_if_missing": true
+}

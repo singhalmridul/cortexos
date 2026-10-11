@@ -11,6 +11,7 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
     private let privacy = PrivacyFilter.shared
     private let debouncer = SemanticDebouncer()
     private let vaultWriter: MarkdownVaultWriter
+    private let gitSync = GitSyncEngine.shared
     
     private var isRunning: Bool = false
     
@@ -31,6 +32,18 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         if success {
             isRunning = true
             print("🧠 [CortexObserver] Engine active. Vault: \(vaultWriter.vaultURL.path)")
+            
+            // Start background Git sync if configured
+            let config = CortexConfig.load()
+            if config.isTokenConfigured {
+                print("☁️ [CortexObserver] GitHub Auto-Sync enabled for repo: \(config.repoOwner)/\(config.repoName)")
+                gitSync.startAutoSync()
+                Task {
+                    await gitSync.syncNow()
+                }
+            } else {
+                print("ℹ️ [CortexObserver] GitHub Sync not configured. Add token to .cortex_config.json to activate.")
+            }
         } else {
             print("⚠️ [CortexObserver] Failed to create event tap. Check Accessibility permissions.")
         }
@@ -42,6 +55,7 @@ public final class ObserverEngine: @unchecked Sendable, EventTapDelegate {
         debouncer.flushTypingBuffer()
         debouncer.flushScrollBuffer()
         eventTap.stop()
+        gitSync.stopAutoSync()
         isRunning = false
         print("🛑 [CortexObserver] Engine stopped.")
     }

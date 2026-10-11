@@ -4,3 +4,8 @@
 *.xcworkspace/xcuserdata/
 .DS_Store
 DerivedData/
+.cortex/
+.cortex_config.json
+*.token
+vault/
+
