@@ -11,6 +11,10 @@ let package = Package(
             name: "CortexObserver",
             targets: ["CortexObserver"]
         ),
+        .executable(
+            name: "CortexApp",
+            targets: ["CortexApp"]
+        ),
         .library(
             name: "CortexCore",
             targets: ["CortexCore"]
@@ -35,6 +39,11 @@ let package = Package(
                     "-Xlinker", "Sources/CortexObserver/Info.plist"
                 ])
             ]
+        ),
+        .executableTarget(
+            name: "CortexApp",
+            dependencies: ["CortexCore"],
+            path: "Sources/CortexApp"
         ),
         .testTarget(
             name: "CortexCoreTests",
