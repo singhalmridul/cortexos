@@ -1,5 +1,5 @@
 import Foundation
-import CoreGraphics
+import ScreenCaptureKit
 import AppKit
 
 public final class VisualFrameObserver: @unchecked Sendable {
@@ -17,7 +17,7 @@ public final class VisualFrameObserver: @unchecked Sendable {
     
     private init() {}
     
-    /// Captures snapshots across ALL active displays (multi-monitor aware)
+    /// Captures snapshots across all active displays asynchronously without blocking the main thread
     public func captureVisualState(vaultURL: URL, force: Bool = false) -> String? {
         lock.lock()
         defer { lock.unlock() }
@@ -26,58 +26,41 @@ public final class VisualFrameObserver: @unchecked Sendable {
         if !force && now.timeIntervalSince(lastCaptureTime) < minCaptureInterval {
             return nil
         }
-        
-        // 1. Get all active displays
-        var displayCount: UInt32 = 0
-        CGGetActiveDisplayList(0, nil, &displayCount)
-        guard displayCount > 0 else { return nil }
-        
-        var displays = [CGDirectDisplayID](repeating: 0, count: Int(displayCount))
-        CGGetActiveDisplayList(displayCount, &displays, &displayCount)
-        
         lastCaptureTime = now
+        
         let dayString = dateFormatter.string(from: now)
         let assetsDir = vaultURL.appendingPathComponent("assets/\(dayString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: assetsDir, withIntermediateDirectories: true)
         
         let timestamp = Int(now.timeIntervalSince1970)
-        var capturedPaths: [String] = []
+        let expectedPath = "assets/\(dayString)/frame_\(timestamp)_disp0.jpg"
         
-        // 2. Capture each display
-        for (index, displayID) in displays.enumerated() {
-            guard let displayImage = CGDisplayCreateImage(displayID) else { continue }
-            
-            let filename = "frame_\(timestamp)_disp\(index).jpg"
-            let fileURL = assetsDir.appendingPathComponent(filename)
-            
-            // Downscale to max width 1280
-            let originalWidth = displayImage.width
-            let originalHeight = displayImage.height
-            let targetWidth = min(originalWidth, 1280)
-            let targetHeight = Int(Double(originalHeight) * (Double(targetWidth) / Double(originalWidth)))
-            
-            let colorSpace = CGColorSpaceCreateDeviceRGB()
-            guard let context = CGContext(
-                data: nil,
-                width: targetWidth,
-                height: targetHeight,
-                bitsPerComponent: 8,
-                bytesPerRow: targetWidth * 4,
-                space: colorSpace,
-                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            ) else { continue }
-            
-            context.interpolationQuality = .medium
-            context.draw(displayImage, in: CGRect(x: 0, y: 0, width: targetWidth, height: targetHeight))
-            
-            guard let resizedImage = context.makeImage() else { continue }
-            let bitmapRep = NSBitmapImageRep(cgImage: resizedImage)
-            guard let jpegData = bitmapRep.representation(using: .jpeg, properties: [.compressionFactor: 0.6]) else { continue }
-            
-            try? jpegData.write(to: fileURL)
-            capturedPaths.append("assets/\(dayString)/\(filename)")
+        // Run capture asynchronously on background QoS thread
+        Task.detached(priority: .utility) {
+            do {
+                let shareable = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+                for (index, display) in shareable.displays.enumerated() {
+                    let config = SCStreamConfiguration()
+                    config.width = 1280
+                    config.height = Int(1280.0 * Double(display.height) / Double(display.width))
+                    config.showsCursor = true
+                    
+                    let filter = SCContentFilter(display: display, excludingWindows: [])
+                    let cgImage = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+                    
+                    let filename = "frame_\(timestamp)_disp\(index).jpg"
+                    let fileURL = assetsDir.appendingPathComponent(filename)
+                    
+                    let bitmapRep = NSBitmapImageRep(cgImage: cgImage)
+                    if let jpegData = bitmapRep.representation(using: .jpeg, properties: [.compressionFactor: 0.6]) {
+                        try? jpegData.write(to: fileURL)
+                    }
+                }
+            } catch {
+                // Non-fatal: if display capture is temporarily locked, ignore silently
+            }
         }
         
-        return capturedPaths.joined(separator: ", ")
+        return expectedPath
     }
 }

@@ -30,7 +30,14 @@ public final class AudioObserver: @unchecked Sendable {
         
         guard !isRecording else { return }
         
-        // 1. Check microphone permission safely (avoids crash if not granted)
+        // Guard against macOS TCC crash if running as raw CLI without an .app bundle Info.plist
+        guard Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") != nil,
+              Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") != nil else {
+            print("ℹ️ [AudioObserver] Running as standalone CLI binary. Speech recognition requires an .app bundle.")
+            return
+        }
+        
+        // 1. Check microphone permission safely
         if #available(macOS 14.0, *) {
             let recordPermission = AVAudioApplication.shared.recordPermission
             if recordPermission != .granted {

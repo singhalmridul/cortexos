@@ -1,12 +1,17 @@
 #!/bin/bash
 set -e
 
-# Change directory to project root
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." >/dev/null 2>&1 && pwd )"
 cd "$DIR"
 
 echo "🔨 Building CortexObserver..."
 swift build -c release
 
-echo "🚀 Launching CortexObserver in interactive dev mode..."
-exec .build/release/CortexObserver
+# Construct minimal macOS .app bundle to satisfy Apple TCC privacy requirements
+APP_DIR=".build/Cortex.app"
+mkdir -p "$APP_DIR/Contents/MacOS"
+cp .build/release/CortexObserver "$APP_DIR/Contents/MacOS/CortexObserver"
+cp Sources/CortexObserver/Info.plist "$APP_DIR/Contents/Info.plist"
+
+echo "🚀 Launching Cortex in interactive dev mode..."
+exec "$APP_DIR/Contents/MacOS/CortexObserver"
