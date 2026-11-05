@@ -112,3 +112,4 @@ else
     echo "${RED}${BOLD}❌ Diagnostic failed with ${ERRORS} error(s). Please review the steps above.${RESET}"
     exit 1
 fi
+

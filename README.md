@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://singhalmridul.github.io/cortexos/"><img src="https://img.shields.io/badge/Live%20Demo-Website-informational?style=for-the-badge&logo=safari&logoColor=white" alt="Live Website"></a>
   <a href="https://www.apple.com/macos"><img src="https://img.shields.io/badge/macOS-14.0%2B%20Sonoma%20%2F%20Sequoia-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14+"></a>
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 5.10+"></a>
   <a href="https://github.com/singhalmridul/cortexos"><img src="https://img.shields.io/badge/Apple%20Silicon-M1%20%2F%20M2%20%2F%20M3%20%2F%20M4-black?style=for-the-badge&logo=apple" alt="Apple Silicon"></a>
@@ -21,6 +22,7 @@
 
 ---
 
+[Live Website](https://singhalmridul.github.io/cortexos/) •
 [Setup Guide](docs/SETUP_GUIDE.md) •
 [Features](#-key-capabilities) •
 [Architecture](#-system-architecture) •

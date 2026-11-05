@@ -101,3 +101,4 @@ Cortex OS adheres to **Clean Architecture** and **Layered Domain-Driven Design (
 | **GitHub Actions** | `.github/workflows/ci.yml` | Continuous integration running automated test suites on Apple Silicon `macos-14` runners. |
 | **XCTest** | `Tests/CortexCoreTests/` | 20 unit tests covering binary search ring buffers, SQLite FTS5 search, debouncing, and cognitive analyzers. |
 | **Codesigning & Packaging** | `codesign`, `scripts/package.sh` | Ad-hoc and Developer ID signing with Mach-O section plist injection (`__info_plist`). |
+

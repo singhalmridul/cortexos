@@ -212,3 +212,4 @@ public final class CortexAppState: ObservableObject {
     public func executeRecallSearch(query: String)
 }
 ```
+

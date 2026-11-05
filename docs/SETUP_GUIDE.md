@@ -257,3 +257,4 @@ tccutil reset Accessibility com.cortex.app
 tccutil reset ListenEvent com.cortex.app
 tccutil reset ScreenCapture com.cortex.app
 ```
+

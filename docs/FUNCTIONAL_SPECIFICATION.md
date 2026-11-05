@@ -137,3 +137,4 @@ Summoned instantly from anywhere via **`⌘ + Shift + Space`**:
 - Type any question or keyword to search across the entire day.
 - Returns instant answers with snippet previews, exact timestamps, and direct jump buttons in $< 50\text{ ms}$.
 - Supports quick actions: *"Pause observing for 1 hour"*, *"Sync vault now"*, *"Resume workspace"*.
+
