@@ -18,6 +18,7 @@ public enum EventType: String, Codable, Sendable {
     case systemPresence = "system_presence"
     case fileDownloaded = "file_downloaded"
     case audioTranscribed = "audio_transcribed"
+    case onScreenText = "on_screen_text"
 }
 
 public struct UIElementMetadata: Codable, Sendable {
@@ -58,6 +59,11 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
     public let payload: String?
     public let visualAssetPath: String?
     public let isRedacted: Bool
+    public let contextDescription: String?
+    public let outcomeDescription: String?
+    public let dwellDuration: TimeInterval?
+    public let revisionCount: Int?
+    public let frictionFlag: String?
     
     public init(
         id: UUID = UUID(),
@@ -68,7 +74,12 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
         element: UIElementMetadata,
         payload: String? = nil,
         visualAssetPath: String? = nil,
-        isRedacted: Bool = false
+        isRedacted: Bool = false,
+        contextDescription: String? = nil,
+        outcomeDescription: String? = nil,
+        dwellDuration: TimeInterval? = nil,
+        revisionCount: Int? = nil,
+        frictionFlag: String? = nil
     ) {
         self.id = id
         self.timestamp = timestamp
@@ -79,6 +90,11 @@ public struct ObservedAction: Codable, Sendable, Identifiable {
         self.payload = payload
         self.visualAssetPath = visualAssetPath
         self.isRedacted = isRedacted
+        self.contextDescription = contextDescription
+        self.outcomeDescription = outcomeDescription
+        self.dwellDuration = dwellDuration
+        self.revisionCount = revisionCount
+        self.frictionFlag = frictionFlag
     }
 }
 
@@ -90,6 +106,8 @@ public struct ActionEpisode: Codable, Sendable {
     public let appName: String
     public let windowTitle: String
     public var actions: [ObservedAction]
+    public var previousEpisodeId: String?
+    public var nextEpisodeId: String?
     
     public init(
         id: String = "ep_\(Int(Date().timeIntervalSince1970))",
@@ -98,7 +116,9 @@ public struct ActionEpisode: Codable, Sendable {
         endTime: Date = Date(),
         appName: String,
         windowTitle: String,
-        actions: [ObservedAction] = []
+        actions: [ObservedAction] = [],
+        previousEpisodeId: String? = nil,
+        nextEpisodeId: String? = nil
     ) {
         self.id = id
         self.deviceId = deviceId
@@ -107,5 +127,11 @@ public struct ActionEpisode: Codable, Sendable {
         self.appName = appName
         self.windowTitle = windowTitle
         self.actions = actions
+        self.previousEpisodeId = previousEpisodeId
+        self.nextEpisodeId = nextEpisodeId
     }
+}
+
+extension ObservedAction {
+    public var applicationName: String { appName }
 }

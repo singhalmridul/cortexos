@@ -6,16 +6,16 @@
     <string>com.cortex.observer</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/local/bin/CortexObserver</string>
+        <string>{{BINARY_PATH}}</string>
     </array>
     <key>KeepAlive</key>
     <true/>
     <key>RunAtLoad</key>
     <true/>
     <key>StandardOutPath</key>
-    <string>/var/log/cortex_observer.log</string>
+    <string>{{LOG_DIR}}/cortex_observer.log</string>
     <key>StandardErrorPath</key>
-    <string>/var/log/cortex_observer_err.log</string>
+    <string>{{LOG_DIR}}/cortex_observer_err.log</string>
     <key>ProcessType</key>
     <string>Interactive</string>
     <key>AbandonProcessGroup</key>

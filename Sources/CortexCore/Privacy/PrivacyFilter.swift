@@ -42,11 +42,13 @@ public struct PrivacyFilter: Sendable {
     
     /// Checks if the target application is blacklisted (e.g., password manager)
     public func isAppBlacklisted(bundleId: String?, appName: String) -> Bool {
-        if let bundleId = bundleId?.lowercased(), blacklistedApps.contains(bundleId) {
-            return true
+        if let bundleId = bundleId?.lowercased() {
+            if blacklistedApps.contains(bundleId) || bundleId.contains("cortex") {
+                return true
+            }
         }
         let lowerName = appName.lowercased()
-        if lowerName.contains("1password") || lowerName.contains("bitwarden") || lowerName.contains("keychain") {
+        if lowerName.contains("1password") || lowerName.contains("bitwarden") || lowerName.contains("keychain") || lowerName.contains("cortexapp") || lowerName == "cortex" || lowerName == "cortex os" {
             return true
         }
         return false

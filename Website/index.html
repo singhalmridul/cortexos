@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cortex OS — your Mac, with a memory</title>
+<meta name="description" content="Cortex OS is a second brain for macOS. It remembers what you saw, said, copied and decided, filters every secret on your Mac before anything is written, and gives it back the moment you ask.">
+<meta name="theme-color" content="#F8F9FA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cortex OS — your Mac, with a memory">
+<meta property="og:description" content="This page keeps a memory of your visit — in your browser, and nowhere else. That's Cortex OS, for your whole Mac.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cortex OS — your Mac, with a memory">
+<meta name="twitter:description" content="A second brain that remembers, so you don't have to. Filtered on-device. Stored as Markdown you own.">
+<meta name="twitter:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/cortex-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/app-ui.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 200 200"><path d="M 140.29 58.28 L 155.57 42.45 A 17.12 17.12 0 0 0 127.56 22.77 L 116.13 54.79 A 11.65 11.65 0 0 1 95.38 44.19 L 93.49 21.27 A 17.20 17.20 0 0 0 59.65 27.47 L 78.61 61.55 A 10.86 10.86 0 0 1 58.22 69.04 L 35.73 52.36 A 17.12 17.12 0 0 0 19.85 82.70 L 53.08 89.87 A 10.13 10.13 0 0 1 53.08 110.13 L 19.85 117.30 A 17.12 17.12 0 0 0 35.73 147.64 L 58.22 130.96 A 10.86 10.86 0 0 1 78.61 138.45 L 59.65 172.53 A 17.20 17.20 0 0 0 93.49 178.73 L 95.38 155.81 A 11.65 11.65 0 0 1 116.13 145.21 L 127.56 177.23 A 17.12 17.12 0 0 0 155.57 157.55 L 140.29 141.72" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark-thin" viewBox="0 0 200 200"><path d="M 140.29 58.28 L 155.57 42.45 A 17.12 17.12 0 0 0 127.56 22.77 L 116.13 54.79 A 11.65 11.65 0 0 1 95.38 44.19 L 93.49 21.27 A 17.20 17.20 0 0 0 59.65 27.47 L 78.61 61.55 A 10.86 10.86 0 0 1 58.22 69.04 L 35.73 52.36 A 17.12 17.12 0 0 0 19.85 82.70 L 53.08 89.87 A 10.13 10.13 0 0 1 53.08 110.13 L 19.85 117.30 A 17.12 17.12 0 0 0 35.73 147.64 L 58.22 130.96 A 10.86 10.86 0 0 1 78.61 138.45 L 59.65 172.53 A 17.20 17.20 0 0 0 93.49 178.73 L 95.38 155.81 A 11.65 11.65 0 0 1 116.13 145.21 L 127.56 177.23 A 17.12 17.12 0 0 0 155.57 157.55 L 140.29 141.72" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="5.5" r="2"/><path d="M8 18.5h8.5a3.25 3.25 0 0 0 0-6.5h-9a3.25 3.25 0 0 1 0-6.5H16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V5"/><path d="M17 16v-8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 8-7 9.8-4-1.8-7-5.4-7-9.8V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+  <symbol id="i-now" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2"/><path d="M5.5 21v-4.2h4.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7.5v9"/><path d="M18 10c0 4-4 5.5-10.3 7.4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8.5v7M11 5v14M15 8v8M19 10v4M21 12h0"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="m7 9 3 3-3 3M12.5 15h4.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6z"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9"/><path d="M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5h11A2.5 2.5 0 1 0 15 6.5v11a2.5 2.5 0 1 0 2.5-2.5h-11A2.5 2.5 0 1 0 9 17.5z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8l4.5-4.5L16.5 8"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3.5h5v1"/><path d="M9 10h6M9 14h4"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.5l13 6.5-5.5 1.8L10.7 17z"/><path d="m13 12 5 5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="17" height="9" rx="2.2"/><path d="M22 10.5v3"/><rect x="5" y="10" width="9" height="4" rx=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-apple-silicon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-3.4-2.1"/><path d="M12 20h.01"/></symbol>
+</svg>
+
+<!-- ============================== MENU BAR ============================== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Cortex OS home">
+      <svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg>
+      <span class="word">cortex</span><span class="os">OS</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#tour">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="noted" id="noted" aria-hidden="true"><span class="dot"></span><span id="notedText"></span></div>
+      <button class="status-item" type="button" id="statusItem" data-open-rail aria-controls="rail" aria-expanded="false" aria-label="What this page has noticed about your visit">
+        <svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg>
+        <span class="count" data-count="moments">0</span>
+      </button>
+      <a class="btn btn-ink" href="#get">Join<span class="long">&nbsp;the waitlist</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top" data-memory="hero" data-memory-title="the product">
+  <div class="wrap">
+    <a class="badge rise" href="#get">
+      <img src="assets/img/app-icon-128.png" alt="" width="28" height="28">
+      <span class="badge-txt">Cortex OS for Mac</span><span class="sep" aria-hidden="true"></span><b>Join the waitlist</b>
+    </a>
+    <h1 class="h1 rise d1">Your Mac,<br>with a memory.</h1>
+    <p class="hero-sub rise d2">Cortex quietly remembers everything you do on your Mac, so you can pick up where you left off, find anything in seconds, keep every promise and hand off the busywork.</p>
+    <div class="hero-actions rise d3">
+      <a class="btn btn-ink" href="#get"><span>Join the <span class="hide-sm">Mac </span>waitlist</span></a>
+      <button class="btn btn-paper" type="button" data-ask="">Ask Cortex<span class="kbd-hint"><span class="kbd" data-modkey>⌘</span><span class="kbd">K</span></span></button>
+    </div>
+    <p class="hero-note rise d3">This page has a memory too. Click <button type="button" data-open-rail aria-label="Open the visit memory"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mark"/></svg></button> in the menu bar to see what it noticed about your visit.</p>
+
+    <!-- At a glance: what Cortex does for you. Each one switches the app window below. -->
+    <div class="benefits rise d4" id="benefits" role="tablist" aria-label="What Cortex does for you">
+      <button class="benefit" role="tab" type="button" data-go="now" aria-selected="true"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-history"/></svg></span><b>Pick up where you left off</b><small>Back from a break, get the file, the failing test and the next step.</small></button>
+      <button class="benefit" role="tab" type="button" data-go="recall" aria-selected="false"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><b>Find anything you've seen</b><small>Ask in plain words for any link, quote or file from your day.</small></button>
+      <button class="benefit" role="tab" type="button" data-go="meetings" aria-selected="false"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><b>Keep every promise</b><small>Calls are transcribed on your Mac and commitments land on your list.</small></button>
+      <button class="benefit" role="tab" type="button" data-go="agents" aria-selected="false"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-sparkles"/></svg></span><b>Hand off the busywork</b><small>Loops you repeat become agents that earn your trust first.</small></button>
+      <button class="benefit" role="tab" type="button" data-go="insights" aria-selected="false"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><b>See how you really work</b><small>Your focus rhythm, where the hours went and what you shipped.</small></button>
+      <button class="benefit" role="tab" type="button" data-go="privacy" aria-selected="false"><span class="bar"></span><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><b>Stay private by design</b><small>Passwords, keys and cards are filtered before anything is written.</small></button>
+    </div>
+
+    <!-- The product: every benefit tab above drives this window -->
+    <div class="stage-wrap rise d5" id="tour" data-tour>
+      <div class="tour-scroller" id="tourScroller">
+        <div class="tour-stage" id="tourStage">
+          <div class="desk" id="desk" role="group" aria-label="Interactive replica of the Cortex OS app">
+            <svg class="d-wall" viewBox="0 0 200 200" aria-hidden="true"><use href="#mark-thin"/></svg>
+            <!-- macOS menu bar -->
+            <div class="d-menubar">
+              <b class="d-app">Cortex OS</b><label class="d-switch"><span class="sr-only">Screen</span><select id="screenSelect" aria-label="Choose an app screen"></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+              <span class="d-spacer"></span>
+              <button class="d-status" type="button" id="companionBtn" aria-expanded="false" aria-label="Open the menu bar companion"><svg aria-hidden="true"><use href="#mark"/></svg></button>
+              <svg class="i d-ico" aria-hidden="true"><use href="#i-wave"/></svg>
+              <svg class="i d-ico" aria-hidden="true"><use href="#i-battery"/></svg>
+              <span class="d-clock" data-live-clock>Tue 27 Oct 7:42 PM</span>
+            </div>
+
+            <!-- Menu bar companion (WF 09) -->
+            <div class="d-companion" id="companion" aria-hidden="true">
+              <header>
+                <svg><use href="#mark"/></svg>
+                <div><b>Deep Flow</b><small>47 min · Xcode · notifications held</small></div>
+                <span class="a-toggle" role="switch" aria-checked="true" aria-label="Observing"></span>
+              </header>
+              <div class="tri"><div><small>Focus</small><b>86%</b></div><div><small>Saved</small><b>19.1 h</b></div><div><small>Session</small><b>2h 05m</b></div></div>
+              <div class="resume"><div class="a-label">Resume point</div><div class="a-voice">Clear searchResults before the early return in executeSearch().</div></div>
+              <div class="sugg"><svg class="i"><use href="#i-sparkles"/></svg><div><b>Invoice rows repeated 14×</b><small>Auto-fill the remaining 12?</small></div><span class="a-btn">Auto-fill</span></div>
+              <div class="menu">
+                <div><svg class="i"><use href="#i-sparkles"/></svg>Ask Cortex…<span class="a-kbd">⌘ Shift Space</span></div>
+                <div><svg class="i"><use href="#i-now"/></svg>Open Cortex<span class="a-kbd">⌘ 0</span></div>
+                <div><svg class="i"><use href="#i-sync"/></svg>Sync vault now</div>
+                <div><svg class="i"><use href="#i-pause"/></svg>Pause observing for 1 hour</div>
+              </div>
+              <footer><svg class="i"><use href="#i-shield"/></svg>37 redacted today · vault synced 2m ago<span class="a-mono">v1.0</span></footer>
+            </div>
+
+            <div class="a-win">
+              <!-- Sidebar -->
+              <aside class="a-side">
+                <div class="a-lights"><i></i><i></i><i></i></div>
+                <div class="a-brand"><svg><use href="#mark"/></svg><span>cortex</span></div>
+                <div class="a-ask"><svg class="i"><use href="#i-sparkles"/></svg>Ask Cortex…<kbd>⌘K</kbd></div>
+                <nav class="a-nav" id="appNav" aria-label="App sections">
+                  <button type="button" data-go="now" aria-current="true"><svg class="i"><use href="#i-now"/></svg>Now</button>
+                  <button type="button" data-go="recall"><svg class="i"><use href="#i-search"/></svg>Recall</button>
+                  <button type="button" data-go="timeline"><svg class="i"><use href="#i-history"/></svg>Timeline</button>
+                  <button type="button" data-go="agents"><svg class="i"><use href="#i-sparkles"/></svg>Agents<span class="a-badge">3</span></button>
+                  <button type="button" data-go="meetings"><svg class="i"><use href="#i-mic"/></svg>Meetings<span class="a-dot"></span></button>
+                  <button type="button" data-go="journal"><svg class="i"><use href="#i-route"/></svg>Journal</button>
+                  <button type="button" data-go="insights"><svg class="i"><use href="#i-chart"/></svg>Insights</button>
+                  <button type="button" data-go="calendar"><svg class="i"><use href="#i-calendar"/></svg>Calendar</button>
+                  <div class="a-nav-label">SYSTEM</div>
+                  <button type="button" data-go="privacy"><svg class="i"><use href="#i-shield"/></svg>Privacy</button>
+                  <button type="button" data-go="vault"><svg class="i"><use href="#i-db"/></svg>Vault</button>
+                  <button type="button" data-go="settings"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
+                </nav>
+                <div class="a-statecard"><svg><use href="#mark"/></svg><div><b>Deep Flow · 47m</b><small><i></i>Observing · 37 redacted</small></div></div>
+              </aside>
+
+              <div class="a-main">
+                <div class="a-screens" id="screens">
+
+<!-- ======== NOW (WF 01) ======== -->
+<section class="a-screen s-now is-on" data-screen="now">
+  <div class="a-top"><h4>Now</h4><span class="a-pill plain"><span class="dot"></span>Observing</span><span class="a-pill plain"><svg class="i"><use href="#i-sync"/></svg>Vault synced · 2m</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Today</span><span>Week</span><span>Month</span><span>Year</span></div><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="greet">
+      <div><div class="a-label" data-live-date>Tuesday, 27 October · 7:42 PM</div><h5 data-live-greet>Good evening, Alex.</h5><p>You have been in deep flow for 47 minutes. Here is everything Cortex is holding for you.</p></div>
+      <div class="a-row"><span class="a-btn ghost">Ask Cortex</span><span class="a-btn">Resume where I left off <svg class="i"><use href="#i-arrow"/></svg></span></div>
+    </div>
+    <div class="cols">
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="mind">
+            <svg><use href="#mark"/></svg>
+            <div>
+              <div class="a-label">Mind state</div>
+              <h6>Deep Flow</h6>
+              <div class="a-row" style="gap:6px"><span class="a-pill"><svg class="i"><use href="#i-history"/></svg>47 min</span><span class="a-pill"><svg class="i"><use href="#i-code"/></svg>Xcode · Terminal</span></div>
+              <p class="a-voice">Long, steady typing in Xcode and almost no app switching. You're in it — I'm holding notifications until you surface.</p>
+            </div>
+            <div class="tiles">
+              <div class="a-tile"><small><svg class="i"><use href="#i-eye"/></svg>Focus</small><b>86</b><span>Top 10% of your week</span></div>
+              <div class="a-tile"><small><svg class="i"><use href="#i-db"/></svg>Load</small><b>Light</b><span>32% · room to think</span></div>
+              <div class="a-tile"><small><svg class="i"><use href="#i-battery"/></svg>Energy</small><b>Fresh</b><span>2h 05m since break</span></div>
+              <div class="a-tile"><small><svg class="i"><use href="#i-sync"/></svg>Switches</small><b>4/hr</b><span>↓ 71% vs. morning</span></div>
+            </div>
+          </div>
+          <div class="a-row" style="margin-top:16px;justify-content:space-between"><span class="a-label">Today's mind</span><span class="a-muted" style="font-size:10.5px">Flow · Focus · Meeting · Friction · Overload</span></div>
+          <div class="daybar"><i style="flex:5"></i><i style="flex:4"></i><i style="flex:2"></i><i class="f" style="flex:1"></i><i class="f" style="flex:.8"></i><i style="flex:2"></i><i style="flex:1.4"></i><i class="d" style="flex:2"></i><i style="flex:4"></i><i style="flex:1.4"></i><i style="flex:2.4"></i><i class="e" style="flex:7"></i></div>
+          <div class="hours a-mono"><span>9 AM</span><span>11 AM</span><span>1 PM</span><span>3 PM</span><span>5 PM</span><span>7 PM</span><span>9 PM</span></div>
+        </div>
+        <div class="a-card left-off">
+          <div class="a-row"><span class="a-sq"><svg class="i"><use href="#i-history"/></svg></span><span class="a-label">Where you left off</span><span class="a-pill" style="margin-left:auto"><svg class="i"><use href="#i-pause"/></svg>Paused 18m ago</span></div>
+          <p class="a-voice">You were wiring FTS5 search into Total Recall. The last test failed on an empty query — the guard in executeSearch() returns before clearing results.</p>
+          <div class="three">
+            <div class="a-sunk"><div class="a-label">Focus</div><p>Total Recall search · DataQueryAPI.swift</p></div>
+            <div class="a-sunk"><div class="a-label">Status</div><p>1 failing test: testEmptyQueryClears</p></div>
+            <div class="a-sunk"><div class="a-label">Next step</div><p>Clear searchResults before the early return</p></div>
+          </div>
+          <div class="a-row"><span class="a-btn">Resume workspace <svg class="i"><use href="#i-arrow"/></svg></span><span class="a-btn ghost">Open DataQueryAPI.swift</span><span class="a-muted" style="margin-left:auto;font-size:11px">Restores 6 tabs, 2 windows, 1 terminal</span></div>
+        </div>
+      </div>
+      <div class="a-grid">
+        <div class="a-card noticed">
+          <div class="a-row"><svg class="i" style="color:var(--a-ink-2)"><use href="#i-sparkles"/></svg><span class="a-label">Cortex noticed</span><span class="a-pill" style="margin-left:auto">Repeated 14×</span></div>
+          <h6>You've moved invoice rows from Sheets into Xero 14 times today.</h6>
+          <p style="margin:0;font-size:12px;color:var(--a-ink-2)">I can fill the remaining 12 rows the same way. Nothing is saved until you review it.</p>
+          <div class="flow a-sunk"><span class="a-pill" style="background:#fff"><svg class="i"><use href="#i-file"/></svg>Google Sheets</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill" style="background:#fff">Copy row</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill" style="background:#fff"><svg class="i"><use href="#i-file"/></svg>Xero</span></div>
+          <div class="a-row"><span class="a-btn" data-autofill>Auto-fill 12 rows</span><span class="a-btn text">Not now</span><span class="a-pill" style="margin-left:auto">Saves ~38 min</span></div>
+        </div>
+        <div class="a-card">
+          <div class="a-row"><span class="a-label">Commitments</span><span class="a-pill" style="margin-left:auto" data-open-count>3 open</span></div>
+          <div class="s-meet" style="margin-top:6px">
+            <div class="item"><span class="a-check" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Send the revised pitch deck to Priya</p><small>Design review · due Thu</small> <span class="a-pill">Urgent</span></div></div>
+            <div class="item"><span class="a-check" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Share WhisperKit benchmarks with Marco</p><small>Standup · due Fri</small></div></div>
+            <div class="item"><span class="a-check" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Book a follow-up with Acme procurement</p><small>Sales call · next week</small></div></div>
+          </div>
+        </div>
+        <div class="a-card saved">
+          <div class="a-label">Saved this month</div>
+          <div class="a-row" style="align-items:flex-end;justify-content:space-between;margin-top:6px">
+            <div><b>$1,240</b><div class="a-muted" style="font-size:11px">19.1 h back · 6 agents running</div></div>
+            <div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:100%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== RECALL (WF 02) ======== -->
+<section class="a-screen s-recall" data-screen="recall">
+  <div class="a-top"><h4>Recall</h4><span class="a-pill plain"><svg class="i"><use href="#i-db"/></svg>1,284 moments indexed today</span><span class="a-pill plain"><svg class="i"><use href="#i-sync"/></svg>Vault synced · 2m</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Today</span><span>This week</span><span>All time</span></div><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="search"><svg class="i"><use href="#i-search"/></svg><span>the tracking link from the 3 PM call</span><span class="caret"></span><span class="a-pill plain" style="margin-left:auto;font-weight:500"><svg class="i"><use href="#i-sparkles"/></svg>Natural language</span><span class="a-kbd" style="margin-left:0">return</span></div>
+    <div class="chips"><span class="chip on">All <em>42</em></span><span class="chip"><svg class="i"><use href="#i-monitor"/></svg>Screen <em>18</em></span><span class="chip"><svg class="i"><use href="#i-wave"/></svg>Speech <em>9</em></span><span class="chip"><svg class="i"><use href="#i-copy"/></svg>Clipboard <em>6</em></span><span class="chip"><svg class="i"><use href="#i-download"/></svg>Downloads <em>3</em></span><span class="chip"><svg class="i"><use href="#i-terminal"/></svg>Typed <em>6</em></span><span class="chip" style="margin-left:auto"><svg class="i"><use href="#i-calendar"/></svg>Today · 2 PM – 5 PM</span></div>
+    <div class="a-card answer">
+      <span class="a-sq" style="background:var(--a-ink);color:#fff;width:34px;height:34px"><svg class="i"><use href="#i-sparkles"/></svg></span>
+      <div>
+        <div class="a-row"><span class="a-label" style="color:var(--a-ink)">Answer</span><span class="a-muted" style="font-size:11px">from 3 moments · 0.04 s</span></div>
+        <p class="a-voice">The UPS tracking link was copied from Gmail and pasted into Slack #ops at 3:14 PM — while you were on the design review with Priya.</p>
+        <div class="a-row" style="flex-wrap:wrap"><span class="a-pill" style="background:#fff;padding:7px 11px;font-family:var(--f-mono);font-size:11px"><svg class="i"><use href="#i-link"/></svg>ups.com/track?tracknum=1Z999AA10123456784</span><span class="a-btn" data-copylink>Copy link</span><span class="a-btn ghost">Open <svg class="i"><use href="#i-arrow"/></svg></span>
+          <span class="a-row srcs"><span class="a-pill"><svg class="i"><use href="#i-copy"/></svg>Clipboard · 3:14 PM</span><span class="a-pill"><svg class="i"><use href="#i-wave"/></svg>Speech · 3:12 PM</span><span class="a-pill"><svg class="i"><use href="#i-monitor"/></svg>Screen · Slack</span></span></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="a-card tight" id="recallResults">
+        <div class="res on" data-res="0"><span class="a-sq"><svg class="i"><use href="#i-copy"/></svg></span><div><b>ups.com/track?tracknum=1Z999AA10123456784</b><small>Copied in Gmail → pasted in Slack #ops</small></div><span class="a-mono">3:14</span></div>
+        <div class="res" data-res="1"><span class="a-sq"><svg class="i"><use href="#i-wave"/></svg></span><div><b>"…I'll drop the tracking link in Slack right after this."</b><small>Zoom · Design review · you speaking</small></div><span class="a-mono">3:12</span></div>
+        <div class="res" data-res="2"><span class="a-sq"><svg class="i"><use href="#i-monitor"/></svg></span><div><b>Priya: got it — tracking link received, thanks!</b><small>Slack · #ops · on-screen text</small></div><span class="a-mono">3:15</span></div>
+        <div class="res" data-res="3"><span class="a-sq"><svg class="i"><use href="#i-monitor"/></svg></span><div><b>Order #4471 has shipped · Track your package</b><small>Gmail · Shipping confirmation</small></div><span class="a-mono">2:58</span></div>
+        <div class="res" data-res="4"><span class="a-sq"><svg class="i"><use href="#i-download"/></svg></span><div><b>invoice_4471.pdf</b><small>Safari → Downloads · 212 KB</small></div><span class="a-mono">3:02</span></div>
+      </div>
+      <div class="a-card detail" id="recallDetail"></div>
+    </div>
+    <div class="a-card tm">
+      <div class="a-row"><svg class="i" style="color:var(--a-ink-2)"><use href="#i-history"/></svg><span class="a-label">Time machine</span><span class="a-muted" style="font-size:11px">2 PM – 5 PM</span><span class="a-pill" style="margin-left:auto">5 matches</span></div>
+      <div class="tm-track"><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i class="hot"></i><span class="tm-pin" style="left:38%"></span></div>
+      <div class="a-row a-mono" style="justify-content:space-between"><span>2:00</span><span>2:30</span><span>3:00</span><span>3:30</span><span>4:00</span><span>4:30</span><span>5:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== TIMELINE ======== -->
+<section class="a-screen s-time" data-screen="timeline">
+  <div class="a-top"><h4>Timeline</h4><span class="a-pill plain"><svg class="i"><use href="#i-history"/></svg>6 episodes · 7h 12m</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Today</span><span>Yesterday</span><span>Week</span></div><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="a-card scrub">
+      <div class="a-row"><span class="a-label">Time machine</span><span class="a-muted" style="font-size:11px">Drag anywhere on the day to scrub</span><span class="a-pill" style="margin-left:auto"><svg class="i"><use href="#i-cursor"/></svg>Scrubber</span></div>
+      <div class="lanes" id="lanes">
+        <div class="playzone" id="playzone" role="slider" tabindex="0" aria-label="Scrub through Alex's day" aria-valuemin="9" aria-valuemax="21" aria-valuenow="15.23"><div class="playhead" id="playhead" data-t="3:14 PM"></div></div>
+      </div>
+    </div>
+    <div class="at">
+      <div class="a-card">
+        <div class="a-row"><span class="a-label" id="atLabel">At 3:14 PM</span><span class="a-pill" id="atApp" style="margin-left:auto">Slack · #ops</span></div>
+        <p class="a-voice" id="atText">You pasted the UPS tracking link into #ops while Priya was talking through the onboarding flow on Zoom.</p>
+        <div class="a-row" id="atPills"></div>
+      </div>
+      <div class="a-card">
+        <div class="a-label">Episodes today</div>
+        <div class="eps" style="margin-top:10px">
+          <div class="ep"><span class="a-mono">09:12–10:40</span><div><b>Total Recall search</b><small>Xcode · deep work</small></div><span class="a-pill">Flow</span></div>
+          <div class="ep"><span class="a-mono">14:20–14:38</span><div><b>WhisperKit 48 kHz crash</b><small>Xcode · Stack Overflow · fixed</small></div><span class="a-pill">Debug</span></div>
+          <div class="ep"><span class="a-mono">15:00–15:41</span><div><b>Design review — onboarding</b><small>Zoom · 3 commitments</small></div><span class="a-pill">Meeting</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== AGENTS (WF 03) ======== -->
+<section class="a-screen s-agents" data-screen="agents">
+  <div class="a-top"><h4>Agents</h4><span class="a-pill plain"><svg class="i"><use href="#i-sliders"/></svg>Valued at $65/hr</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Candidates</span><span>Shadow</span><span>Live</span></div><span class="a-btn ghost">New agent</span><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="a-card ready">
+      <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#EEF0F3" stroke-width="9"/><circle cx="56" cy="56" r="48" fill="none" stroke="#374151" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="54.3" id="readyRing"/></svg><div><b>82</b><small>READY</small></div></div>
+      <div><div class="a-label">Automation readiness</div><p class="a-voice">Six workflows repeat often enough, with steady enough steps, to hand over. Start with invoices — it pays back fastest.</p></div>
+      <div class="stats">
+        <div class="a-sunk"><small>Time back</small><b>19.1 h</b><span>per month</span></div>
+        <div class="a-sunk"><small>Value</small><b>$1,240</b><span>per month</span></div>
+        <div class="a-sunk"><small>Candidates</small><b>6</b><span>2 in shadow</span></div>
+        <div class="a-sunk"><small>Observed</small><b>9 days</b><span>1,912 runs</span></div>
+      </div>
+    </div>
+    <div class="split">
+      <div id="agentList">
+        <div class="a-card cand on" data-agent="0"><div class="a-row"><h6>Invoice rows</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Shadow 41/50</span></div><div class="a-row" style="margin:10px 0"><span class="a-pill">Sheets</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Xero</span><span class="val">$412/mo</span></div><div class="a-row"><div class="a-bar" style="flex:1"><i style="width:94%"></i></div><span class="a-muted" style="font-size:11px">94</span></div></div>
+        <div class="a-card cand" data-agent="1"><div class="a-row"><h6>Weekly KPI deck</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Supervised</span></div><div class="a-row" style="margin:10px 0"><span class="a-pill">Mixpanel</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Slides</span><span class="val">$286/mo</span></div><div class="a-row"><div class="a-bar" style="flex:1"><i style="width:88%"></i></div><span class="a-muted" style="font-size:11px">88</span></div></div>
+        <div class="a-card cand" data-agent="2"><div class="a-row"><h6>Lead enrichment</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Candidate</span></div><div class="a-row" style="margin:10px 0"><span class="a-pill">LinkedIn</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">HubSpot</span><span class="val">$198/mo</span></div><div class="a-row"><div class="a-bar" style="flex:1"><i style="width:76%"></i></div><span class="a-muted" style="font-size:11px">76</span></div></div>
+        <div class="a-card cand" data-agent="3"><div class="a-row"><h6>PR review checklist</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Candidate</span></div><div class="a-row" style="margin:10px 0"><span class="a-pill">GitHub</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Linear</span><span class="val">$122/mo</span></div><div class="a-row"><div class="a-bar" style="flex:1"><i style="width:64%"></i></div><span class="a-muted" style="font-size:11px">64</span></div></div>
+      </div>
+      <div class="a-card" id="agentDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== MEETINGS (WF 04) ======== -->
+<section class="a-screen s-meet" data-screen="meetings">
+  <div class="a-top"><h4>Meetings</h4><span class="a-pill plain"><span class="dot" style="background:#374151"></span>Recording · <span data-rec-clock>23:41</span></span><span class="a-pill plain"><svg class="i"><use href="#i-lock"/></svg>Transcribed on-device · WhisperKit</span>
+    <div class="a-right"><span class="a-btn ghost">Pause capture</span><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="a-card live">
+      <svg><use href="#mark"/></svg>
+      <div><div class="a-label">Live · Zoom</div><h6>Design review — Cortex onboarding</h6><div class="a-row"><span class="avs"><i>P</i><i>M</i><i>A</i></span><span class="a-muted" style="font-size:12px;margin-left:8px">Priya, Marco and you</span></div></div>
+      <div class="wave" id="wave"></div>
+      <div><div class="a-row"><span class="a-label">Speaking balance</span><span class="a-pill" style="margin-left:auto">Collaborative</span></div><div class="bal"><i style="flex:38"></i><i style="flex:62"></i></div><div class="a-row" style="justify-content:space-between;font-size:11px"><span>You 38%</span><span>Others 62%</span></div></div>
+    </div>
+    <div class="cols">
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-row"><span class="a-label">Live transcript</span><span class="a-pill" style="margin-left:auto">Auto-scroll</span></div>
+          <div class="line"><i>P</i><div><b>Priya</b> <span class="a-mono">23:02</span><p>The permission gate is the moment people bail. Can we show what Cortex will never record before we ask for Accessibility?</p></div></div>
+          <div class="line"><i>Y</i><div class="commit"><b>You</b> <span class="a-mono">23:18</span><p>Yes — I'll send the revised onboarding deck with the privacy-first step by Thursday.</p><span class="a-pill"><svg class="i"><use href="#i-check"/></svg>Commitment detected · You · due Thu</span></div></div>
+          <div class="line"><i>M</i><div class="commit"><b>Marco</b> <span class="a-mono">23:31</span><p>I can pull the WhisperKit benchmarks so we can say "transcribed on your Mac" with numbers. I'll share them Friday.</p><span class="a-pill"><svg class="i"><use href="#i-check"/></svg>Commitment detected · Marco · due Fri</span></div></div>
+          <div class="line"><i>Y</i><div><b>You</b> <span class="a-mono">23:40</span><p>Perfect. Let's also test the menu bar pulse with five people before we ship.</p></div></div>
+        </div>
+        <div class="a-card decide">
+          <div><div class="a-label">Decisions so far</div><p style="margin:10px 0 6px;font-size:12.5px">· Privacy promise comes before the permission request</p><p style="margin:0;font-size:12.5px">· Ship the menu bar pulse only after a 5-person test</p></div>
+          <div><div class="a-label">Topics</div><div class="a-row" style="flex-wrap:wrap;gap:5px;margin-top:10px"><span class="a-pill">Onboarding</span><span class="a-pill">Permissions</span><span class="a-pill">WhisperKit</span><span class="a-pill">Menu bar</span><span class="a-pill">Trust</span></div></div>
+        </div>
+      </div>
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-row"><span class="a-label">Action items</span><span class="a-pill" style="margin-left:auto">3 detected</span></div>
+          <div class="item"><span class="a-check box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Send revised onboarding deck with the privacy-first step</p><small>You · Thu</small></div></div>
+          <div class="item"><span class="a-check box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Share WhisperKit on-device benchmarks</p><small>Marco · Fri</small></div></div>
+          <div class="item"><span class="a-check box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></span><div><p>Test the menu bar pulse with 5 people</p><small>You · next week</small></div></div>
+          <div class="a-row" style="margin-top:8px"><span class="a-btn">Copy as action items</span><span class="a-btn text">Send to Linear <svg class="i"><use href="#i-arrow"/></svg></span></div>
+        </div>
+        <div class="a-card">
+          <div class="a-label">Recent sessions</div>
+          <div class="sess"><span class="a-sq"><svg class="i"><use href="#i-msg"/></svg></span><div><b>Standup</b><small>Today 09:00 · 15 min · 2 commitments</small></div><div class="a-bar"><i style="width:22%"></i></div></div>
+          <div class="sess"><span class="a-sq"><svg class="i"><use href="#i-msg"/></svg></span><div><b>Acme procurement call</b><small>Mon · 42 min · 4 commitments</small></div><div class="a-bar"><i style="width:60%;background:#9CA3AF"></i></div></div>
+          <div class="sess"><span class="a-sq"><svg class="i"><use href="#i-msg"/></svg></span><div><b>1:1 with Priya</b><small>Fri · 30 min · 1 commitment</small></div><div class="a-bar"><i style="width:44%;background:#9CA3AF"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== JOURNAL (WF 05) ======== -->
+<section class="a-screen s-journal" data-screen="journal">
+  <div class="a-top"><h4>Journal</h4><span class="a-pill plain"><svg class="i"><use href="#i-route"/></svg>Problem → research → fix, reconstructed for you</span>
+    <div class="a-right"><div class="a-seg"><span class="on">All</span><span>Debug &amp; fix</span><span>Exploration</span><span>Conversation</span></div><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="kpis">
+      <div class="a-card"><span class="a-sq"><svg class="i"><use href="#i-route"/></svg></span><div><small>Chains this week</small><b>7</b></div><span class="a-muted">+2 vs last week</span></div>
+      <div class="a-card"><span class="a-sq"><svg class="i"><use href="#i-history"/></svg></span><div><small>Median time to fix</small><b>22 min</b></div><span class="a-muted">↓ 31%</span></div>
+      <div class="a-card"><span class="a-sq"><svg class="i"><use href="#i-search"/></svg></span><div><small>Most researched</small><b>WhisperKit</b></div><span class="a-muted">23 lookups</span></div>
+    </div>
+    <div class="a-card chain" style="margin-top:14px">
+      <div class="a-row"><div><div class="a-label">Debug &amp; fix · Today 14:20</div><h6>WhisperKit crashed on 48 kHz audio — fixed</h6></div><span class="a-pill" style="margin-left:auto;font-size:12px;padding:5px 11px"><svg class="i"><use href="#i-check"/></svg>Resolved in 18 min</span></div>
+      <div class="jrail">
+        <div class="jstage"><span class="jnode"><svg class="i"><use href="#i-warn"/></svg></span><span class="a-label">Trigger <span>14:20</span></span><div class="ev"><small>Xcode</small><p>EXC_BAD_ACCESS in AudioResampler</p><span class="a-mono" style="font-size:10px">AudioResampler.swift:88</span></div></div>
+        <div class="jstage"><span class="jnode"><svg class="i"><use href="#i-search"/></svg></span><span class="a-label">Research <span>14:22 – 14:31</span></span><div class="ev"><small>Stack Overflow</small><p>AVAudioConverter sample-rate mismatch</p></div><div class="ev"><small>Apple Developer</small><p>AVAudioConverter · inputFormat</p></div><div class="ev"><small>Docs search</small><p>Resample 48k → 16k in Swift</p></div></div>
+        <div class="jstage"><span class="jnode"><svg class="i"><use href="#i-code"/></svg></span><span class="a-label">Fix <span>14:33</span></span><div class="ev"><small>Xcode</small><p>Rebuilt the converter with the real input format</p><span class="a-mono" style="font-size:10px">+14 −6 · AudioResampler.swift</span></div></div>
+        <div class="jstage"><span class="jnode"><svg class="i"><use href="#i-check"/></svg></span><span class="a-label">Outcome <span>14:38</span></span><div class="ev"><small>Terminal</small><p>swift test — 19 of 19 passed</p><span class="a-mono" style="font-size:10px">build 2.3 s</span></div></div>
+      </div>
+      <div class="note"><svg class="i" style="color:var(--a-ink-3)"><use href="#i-sparkles"/></svg><p class="a-voice">The crash came from feeding 48 kHz buffers into a converter built for 16 kHz. Two docs lookups later you created the converter from the buffer's real format — the same fix will apply to the system-audio path.</p></div>
+    </div>
+    <div class="two">
+      <div class="a-card"><div class="a-row"><h6>Git push rejected → rebased</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Resolved</span></div><small class="a-muted" style="font-size:11px;display:block;margin-top:6px">Yesterday 17:05 · Terminal, GitHub · 9 min</small><div class="steps"><span class="a-pill">Rejected</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Read docs</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Rebased</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">Pushed</span></div></div>
+      <div class="a-card"><div class="a-row"><h6>SQLite WAL lock during backfill</h6><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Open</span></div><small class="a-muted" style="font-size:11px;display:block;margin-top:6px">Today 12:40 · Xcode, SQLite docs · 2 lookups so far</small><div class="steps"><span class="a-pill">database is locked</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">WAL mode docs</span><svg class="i"><use href="#i-arrow"/></svg><span class="a-pill">…</span></div><span class="a-btn ghost" style="margin-top:12px">Pick up where you stopped <svg class="i"><use href="#i-arrow"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== INSIGHTS (WF 06) ======== -->
+<section class="a-screen s-ins" data-screen="insights">
+  <div class="a-top"><h4>Insights</h4><span class="a-pill plain"><svg class="i"><use href="#i-chart"/></svg>Week of 20 – 26 Oct</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Week</span><span>Month</span><span>Quarter</span></div><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="top">
+      <div class="a-card"><div class="a-row"><span class="a-label">Cognitive rhythm</span><span class="a-pill" style="margin-left:auto"><span class="dot" style="background:#6B7280"></span>Peak · Tue–Thu, 9–11 AM</span></div><div class="heat" id="heat"></div><div class="a-row" style="margin-top:10px;font-size:11px;color:var(--a-ink-2)">Scattered <span style="display:inline-flex;gap:3px"><i style="width:16px;height:7px;border-radius:3px;background:#E9EBEF;display:block"></i><i style="width:16px;height:7px;border-radius:3px;background:#D5D8DE;display:block"></i><i style="width:16px;height:7px;border-radius:3px;background:#A9AEB8;display:block"></i><i style="width:16px;height:7px;border-radius:3px;background:#8A919C;display:block"></i></span> Deep flow</div></div>
+      <div class="a-card week"><div class="a-label">Where your week went</div><b class="big">35.4 h</b><div class="wk-bar"><i style="flex:52"></i><i style="flex:31"></i><i style="flex:17"></i></div><div class="wk-row"><span>Deep work</span><span class="a-mono">18.4 h  52%</span></div><div class="wk-row"><span>Communication</span><span class="a-mono">11.0 h  31%</span></div><div class="wk-row"><span>Friction</span><span class="a-mono">6.0 h  17%</span></div><p class="a-voice">Your deep work happens before lunch. Meetings after 2 PM cost you about 40 minutes of ramp-up each.</p></div>
+    </div>
+    <div class="bot">
+      <div class="a-card"><div class="a-label">Topic confidence</div>
+        <div class="topic"><div><span>SwiftUI</span><small>4 lookups</small></div><div class="a-bar"><i style="width:86%"></i></div></div>
+        <div class="topic"><div><span>Swift concurrency</span><small>7 lookups</small></div><div class="a-bar"><i style="width:74%"></i></div></div>
+        <div class="topic"><div><span>SQLite FTS5</span><small>11 lookups</small></div><div class="a-bar"><i style="width:62%"></i></div></div>
+        <div class="topic"><div><span>AVFoundation</span><small>9 lookups</small></div><div class="a-bar"><i style="width:55%"></i></div></div>
+        <div class="topic"><div><span>WhisperKit</span><small>23 lookups</small></div><div class="a-bar"><i style="width:40%;background:#C3C8D0"></i></div></div>
+      </div>
+      <div class="a-card energy"><div class="a-row"><span class="a-label">Energy</span><span class="a-pill" style="margin-left:auto"><svg class="i"><use href="#i-moon"/></svg>2 late nights</span></div><h6>Mostly fresh</h6>
+        <svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 18 L50 8 L100 30 L150 12 L200 50 L250 24 L300 14 L300 100 L0 100 Z" fill="#9CA3AF"/><path d="M0 18 L50 8 L100 30 L150 12 L200 50 L250 24 L300 14" fill="none" stroke="#6B7280" stroke-width="2"/><circle cx="100" cy="30" r="4" fill="#D1D5DB"/><circle cx="200" cy="50" r="4" fill="#D1D5DB"/></svg>
+        <div class="days a-mono"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+      <div class="a-card"><div class="a-row"><span class="a-label">Shipped this week</span><span class="a-muted" style="margin-left:auto;font-size:11px">auto-extracted</span></div>
+        <div class="ship"><span class="a-sq" style="width:22px;height:22px"><svg class="i"><use href="#i-check"/></svg></span><div><b>Total Recall full-text search</b><small>Xcode · 6 sessions</small></div><span class="a-pill">High</span></div>
+        <div class="ship"><span class="a-sq" style="width:22px;height:22px"><svg class="i"><use href="#i-check"/></svg></span><div><b>WhisperKit 48 kHz crash fix</b><small>Xcode · 18 min</small></div><span class="a-pill">High</span></div>
+        <div class="ship"><span class="a-sq" style="width:22px;height:22px"><svg class="i"><use href="#i-check"/></svg></span><div><b>Reviewed 6 pull requests</b><small>GitHub · 2.1 h</small></div><span class="a-pill">Medium</span></div>
+        <div class="ship"><span class="a-sq" style="width:22px;height:22px"><svg class="i"><use href="#i-check"/></svg></span><div><b>Onboarding spec v2</b><small>Notion · 1.4 h</small></div><span class="a-pill">Medium</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CALENDAR ======== -->
+<section class="a-screen s-cal" data-screen="calendar">
+  <div class="a-top"><h4>Calendar</h4><span class="a-pill plain"><svg class="i"><use href="#i-calendar"/></svg>Todos, meetings and events with proactive reminders</span>
+    <div class="a-right"><div class="a-seg"><span class="on">Day</span><span>Week</span><span>Month</span></div><span class="a-btn ghost"><svg class="i"><use href="#i-plus"/></svg>Add</span><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="cols">
+      <div class="a-card">
+        <div class="a-row"><div><div class="a-label">Tuesday 27 October</div><div class="a-h" style="font-size:20px;margin-top:4px">7 items · 2 meetings</div></div><span class="a-pill" style="margin-left:auto">All items (7)</span></div>
+        <div class="agenda">
+          <div class="slot mtg"><span class="a-mono">09:00 – 09:15</span><i></i><div><b>Standup</b><small>Zoom · 2 commitments captured</small></div><span class="a-pill">Meeting</span></div>
+          <div class="slot"><span class="a-mono">10:00 – 11:30</span><i></i><div><b>Ship FTS5 search for Total Recall</b><small>Todo · from Journal</small></div><span class="a-pill">High</span></div>
+          <div class="slot"><span class="a-mono">13:00 – 13:30</span><i></i><div><b>Review Acme procurement notes</b><small>Todo · 10m reminder</small></div><span class="a-pill">Medium</span></div>
+          <div class="slot mtg"><span class="a-mono">15:00 – 15:45</span><i></i><div><b>Design review — Cortex onboarding</b><small>Zoom · Priya, Marco</small></div><span class="a-pill">Meeting</span></div>
+          <div class="nowline">NOW</div>
+          <div class="slot now"><span class="a-mono">19:30 – 20:00</span><i></i><div><b>Send revised onboarding deck to Priya</b><small>From the design review · due Thu</small></div><span class="a-pill">Urgent</span></div>
+          <div class="slot"><span class="a-mono">20:30 – 21:00</span><i></i><div><b>Reply to Marco about benchmarks</b><small>Todo · 5m reminder</small></div><span class="a-pill">Low</span></div>
+        </div>
+      </div>
+      <div class="a-grid">
+        <div class="a-card"><div class="a-row"><span class="a-h" style="font-size:14px">October 2026</span><span class="a-muted" style="margin-left:auto">‹ ›</span></div>
+          <div class="month" id="month"></div></div>
+        <div class="remind"><div class="a-label">⏰ Upcoming meeting</div><b>1:1 with Priya</b><small class="a-muted">Due 8:00 AM tomorrow · 15m reminder</small><div class="a-row" style="margin-top:12px"><span class="a-btn ghost">Snooze 5m</span><span class="a-btn">Done</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PRIVACY (WF 07) ======== -->
+<section class="a-screen s-priv" data-screen="privacy">
+  <div class="a-top"><h4>Privacy</h4><span class="a-pill plain"><svg class="i"><use href="#i-lock"/></svg>Everything is filtered on this Mac before it is written</span>
+    <div class="a-right"><span class="a-btn ghost">Pause observing</span><svg class="i a-bell"><use href="#i-bell"/></svg><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="a-card shield">
+      <div class="a-row"><span class="a-sq" style="width:38px;height:38px"><svg class="i" style="width:18px;height:18px"><use href="#i-shield"/></svg></span><div><div class="a-label" style="color:var(--a-ink)">Zero-knowledge shield · Today</div><h6>1,284 moments captured. 0 secrets ever touched disk.</h6></div><span class="a-pill" style="margin-left:auto"><svg class="i"><use href="#i-check"/></svg>GDPR · SOC 2 ready</span></div>
+      <div class="flow">
+        <div class="stg end"><svg class="i" style="margin:0 auto 6px;color:var(--a-ink-2)"><use href="#i-pulse"/></svg><b>Raw event</b><small>click · key · screen · voice</small></div>
+        <svg class="i"><use href="#i-chev"/></svg>
+        <div class="stg"><h6><svg class="i"><use href="#i-lock"/></svg>1 · Secure fields</h6><b class="n">842 keys</b><small>Password and secure inputs are never logged</small></div>
+        <svg class="i"><use href="#i-chev"/></svg>
+        <div class="stg"><h6><svg class="i"><use href="#i-eye"/></svg>2 · Blocked apps &amp; sites</h6><b class="n">3 pauses</b><small>Observer paused 3 times today</small><div class="tags"><span class="a-pill">1Password</span><span class="a-pill">Chase</span><span class="a-pill">Signal</span></div></div>
+        <svg class="i"><use href="#i-chev"/></svg>
+        <div class="stg"><h6><svg class="i"><use href="#i-filter"/></svg>3 · PII scrubber</h6><b class="n">37 masked</b><small>Masked before anything is written</small><div class="tags"><span class="a-pill">21 API keys</span><span class="a-pill">9 tokens</span><span class="a-pill">7 cards</span></div></div>
+        <svg class="i"><use href="#i-chev"/></svg>
+        <div class="stg end"><svg class="i" style="margin:0 auto 6px;color:var(--a-ink-2)"><use href="#i-db"/></svg><b>Clean memory</b><small>to your private vault</small></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-row"><span class="a-label">Never observe</span><span class="a-btn text" style="margin-left:auto">Add app or site</span></div>
+          <div class="never"><span class="a-appsq"></span><div><b>1Password</b><small>App · passwords</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Never observe 1Password"></button></div>
+          <div class="never"><span class="a-appsq"></span><div><b>Signal</b><small>App · personal messages</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Never observe Signal"></button></div>
+          <div class="never"><span class="a-appsq"></span><div><b>*.chase.com</b><small>Site · banking</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Never observe chase.com"></button></div>
+          <div class="never"><span class="a-appsq"></span><div><b>Health app</b><small>App · medical</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Never observe Health"></button></div>
+          <div class="never"><span class="a-appsq"></span><div><b>Personal Gmail</b><small>Site · personal email</small></div><button class="a-toggle" role="switch" aria-checked="false" aria-label="Never observe personal Gmail"></button></div>
+        </div>
+        <div class="a-card">
+          <div class="a-label">Recent redactions</div>
+          <div class="red" style="margin-top:8px"><span class="a-mono">19:12</span><span>Terminal</span><code>export OPENAI_API_KEY=[REDACTED_API_KEY]</code></div>
+          <div class="red"><span class="a-mono">17:48</span><span>Chrome · Stripe</span><code>Card ending 4242 → [REDACTED_CREDIT_CARD]</code></div>
+          <div class="red"><span class="a-mono">15:03</span><span>Slack</span><code>ghp_•••• token → [REDACTED_API_KEY]</code></div>
+        </div>
+      </div>
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-row"><span class="a-sq"><svg class="i"><use href="#i-db"/></svg></span><div><b style="font-size:13.5px;color:var(--a-head)">cortex-memory-vault</b><div class="a-muted" style="font-size:11px">Private GitHub repo · main · Markdown</div></div><span class="a-pill" style="margin-left:auto"><span class="dot"></span>Synced 2m ago</span></div>
+          <div class="files">episodes/2026-10-27/  ·  12 files<br>playbooks/finance/invoice_rows.md<br>daily_digests/2026-10-27.md<br>analytics/2026-10-27_metrics.json</div>
+          <div class="a-row"><span class="a-btn">Sync now</span><span class="a-btn text">Open in Finder <svg class="i"><use href="#i-arrow"/></svg></span><span class="a-muted" style="margin-left:auto;font-size:11px">Append-only</span></div>
+        </div>
+        <div class="a-card">
+          <div class="a-row"><span class="a-label">Observer</span><span class="a-pill"><span class="dot"></span>Running · 6d 4h</span><span class="a-mono" style="margin-left:auto">CPU 0.4% · 84 MB</span></div>
+          <div class="perm"><span class="a-pill"><svg class="i"><use href="#i-cmd"/></svg>Accessibility <svg class="i"><use href="#i-check"/></svg></span><span class="a-pill"><svg class="i"><use href="#i-pulse"/></svg>Input monitoring <svg class="i"><use href="#i-check"/></svg></span><span class="a-pill"><svg class="i"><use href="#i-monitor"/></svg>Screen recording <svg class="i"><use href="#i-check"/></svg></span><span class="a-pill"><svg class="i"><use href="#i-mic"/></svg>Microphone <svg class="i"><use href="#i-check"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== VAULT ======== -->
+<section class="a-screen s-vault" data-screen="vault">
+  <div class="a-top"><h4>Vault</h4><span class="a-pill plain"><svg class="i"><use href="#i-db"/></svg>cortex-memory-vault · main</span><span class="a-pill plain"><svg class="i"><use href="#i-sync"/></svg>Synced 2m ago · append-only</span>
+    <div class="a-right"><span class="a-btn ghost">Open in Finder</span><span class="a-btn">Sync now</span><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="cols">
+      <div class="a-grid">
+        <div class="a-card tree">
+          <div><svg class="i"><use href="#i-folder"/></svg>cortex-memory-vault/</div>
+          <div class="d1"><svg class="i"><use href="#i-folder"/></svg>episodes/</div>
+          <div class="d2"><svg class="i"><use href="#i-folder"/></svg>2026-10-27/</div>
+          <div class="d2 on" style="padding-left:52px"><svg class="i"><use href="#i-file"/></svg>ep_macbook01_14-20-03.md</div>
+          <div class="d2" style="padding-left:52px"><svg class="i"><use href="#i-file"/></svg>ep_macbook01_15-00-41.md</div>
+          <div class="d2" style="padding-left:52px"><svg class="i"><use href="#i-file"/></svg>ep_macbook01_09-12-07.md</div>
+          <div class="d1"><svg class="i"><use href="#i-folder"/></svg>playbooks/finance/</div>
+          <div class="d2"><svg class="i"><use href="#i-file"/></svg>invoice_rows.md</div>
+          <div class="d1"><svg class="i"><use href="#i-folder"/></svg>daily_digests/</div>
+          <div class="d2"><svg class="i"><use href="#i-file"/></svg>2026-10-27.md</div>
+          <div class="d1"><svg class="i"><use href="#i-folder"/></svg>analytics/</div>
+          <div class="d2"><svg class="i"><use href="#i-file"/></svg>2026-10-27_metrics.json</div>
+        </div>
+        <div class="a-card"><div class="a-label">Recent commits</div>
+          <div class="commits">
+            <div class="commit"><span class="a-mono">a3f9c1e</span><span>episode 15:00 design review</span><span class="a-muted">2m</span></div>
+            <div class="commit"><span class="a-mono">7d21b08</span><span>episode 14:20 debug chain</span><span class="a-muted">41m</span></div>
+            <div class="commit"><span class="a-mono">e0c44a2</span><span>playbook invoice_rows v3</span><span class="a-muted">2h</span></div>
+          </div></div>
+      </div>
+      <div class="a-card">
+        <div class="a-row"><span class="a-mono">episodes/2026-10-27/ep_macbook01_14-20-03.md</span><span class="a-pill" style="margin-left:auto">Obsidian-ready</span></div>
+<div class="md" style="margin-top:12px"><span class="h"># Debug &amp; fix · WhisperKit 48 kHz crash</span>
+<span class="k">device:</span> macbook01   <span class="k">started:</span> 14:20:03   <span class="k">duration:</span> 18m
+<span class="k">apps:</span> <span class="w">[[Xcode]]</span> <span class="w">[[Stack Overflow]]</span> <span class="w">[[Terminal]]</span>
+
+<span class="h">## Trigger</span>
+- 14:20:03 **Crash** EXC_BAD_ACCESS in AudioResampler.swift:88
+
+<span class="h">## Research</span>
+- 14:22:40 Read "AVAudioConverter sample-rate mismatch"
+- 14:27:12 Read AVAudioConverter · inputFormat (Apple Developer)
+- 14:29:55 Typed in Terminal: <span class="r">export OPENAI_API_KEY=[REDACTED_API_KEY]</span>
+
+<span class="h">## Fix</span>
+- 14:33:18 Edited AudioResampler.swift (+14 −6)
+- 14:38:02 swift test — 19 of 19 passed
+
+<span class="h">## Links</span>
+<span class="w">[[WhisperKit]]</span> · <span class="w">[[Total Recall]]</span> · <span class="w">[[2026-10-27]]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SETTINGS ======== -->
+<section class="a-screen s-set" data-screen="settings">
+  <div class="a-top"><h4>Settings</h4><span class="a-pill plain"><svg class="i"><use href="#i-sliders"/></svg>Changes save automatically</span>
+    <div class="a-right"><div class="a-avatar">A</div></div></div>
+  <div class="a-body">
+    <div class="cols">
+      <div class="a-card">
+        <div class="a-label">What Cortex observes</div>
+        <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-keyboard"/></svg></span><div><b>Clicks, typing and scrolling</b><small>Coalesced after 1.2 s idle, secure fields skipped</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Clicks, typing and scrolling"></button></div>
+        <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-monitor"/></svg></span><div><b>On-screen text</b><small>Accessibility first, Vision OCR as a fallback</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="On-screen text"></button></div>
+        <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-clip"/></svg></span><div><b>Clipboard</b><small>Copies and pastes between apps</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Clipboard"></button></div>
+        <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-download"/></svg></span><div><b>Downloads</b><small>File name, source and size</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Downloads"></button></div>
+        <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-mic"/></svg></span><div><b>Meeting audio</b><small>Transcribed on-device with WhisperKit</small></div><button class="a-toggle" role="switch" aria-checked="true" aria-label="Meeting audio"></button></div>
+      </div>
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-label">Vault sync</div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-db"/></svg></span><div><b>Repository</b><small>Private · created automatically if missing</small></div><span class="field">alex/cortex-memory-vault</span></div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-sync"/></svg></span><div><b>Sync every</b><small>Offline changes wait and push together</small></div><span class="field">5 min</span></div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-folder"/></svg></span><div><b>Local vault</b><small>Plain Markdown</small></div><span class="field">~/Documents/CortexVault</span></div>
+        </div>
+        <div class="a-card">
+          <div class="a-label">Agents &amp; shortcuts</div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-sparkles"/></svg></span><div><b>Your hourly value</b><small>Used to price time saved</small></div><span class="field">$65 / hr</span></div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-cmd"/></svg></span><div><b>Ask Cortex</b><small>Inside the app</small></div><span class="a-kbd">⌘ K</span></div>
+          <div class="opt"><span class="a-sq"><svg class="i"><use href="#i-cmd"/></svg></span><div><b>Summon from anywhere</b><small>Floating Command HUD</small></div><span class="a-kbd">⌘ Shift Space</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tour-cap" aria-live="polite">
+        <div>
+          <h3 id="tourTitle">Now</h3>
+          <p id="tourText">Your mind state, what you were doing before the interruption, and the one thing Cortex can take off your plate.</p>
+        </div>
+        <div class="ctrls">
+          <span class="count" id="tourCount">1 / 11</span>
+          <button type="button" id="tourPrev" aria-label="Previous screen"><svg class="i"><use href="#i-arrow-l"/></svg></button>
+          <button type="button" id="tourNext" aria-label="Next screen"><svg class="i"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ASK (WF 08) ============================== -->
+<section class="section" id="ask" data-memory="ask" data-memory-title="the Command HUD">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">Ask your Mac anything you've seen.</h2>
+      <p class="lede">Press ⌘⇧Space anywhere and ask the way you'd ask a colleague. Cortex answers from your own day, with the moments it came from. Try it here. It knows Alex's demo day, the docs, and your visit to this page.</p>
+    </div>
+    <div class="screen">
+      <svg class="wall" viewBox="0 0 200 200" aria-hidden="true"><use href="#mark-thin"/></svg>
+      <div class="screen-bar" aria-hidden="true"><b>Xcode</b><span>File</span><span>Edit</span><span>View</span><span>Find</span><span class="sp"></span><svg viewBox="0 0 200 200"><use href="#mark"/></svg><svg class="i"><use href="#i-wave"/></svg><span class="clock" data-live-clock></span></div>
+      <div class="hud" id="heroHud" data-hud="hero">
+        <div class="hud-q">
+          <svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg>
+          <label class="sr-only" for="heroHudInput">Ask Cortex</label>
+          <input class="hud-input" id="heroHudInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ask about Cortex, or about your visit">
+          <span class="kbd" aria-hidden="true">return</span>
+        </div>
+        <div class="hud-ans" hidden>
+          <div class="hud-meta"><span class="lbl"><svg class="i"><use href="#i-sparkles"/></svg>Answer</span><span class="hud-stat"></span><span class="src"></span></div>
+          <p class="hud-text" aria-live="polite"></p>
+          <div class="hud-acts"></div>
+        </div>
+        <div class="hud-try">
+          <div class="hud-try-lbl">Try asking</div>
+          <div class="hud-list" role="listbox" aria-label="Suggested questions"></div>
+        </div>
+        <div class="hud-foot">
+          <svg class="i"><use href="#i-lock"/></svg>
+          <span>Searching on this device only</span>
+          <span class="keys"><span class="kbd">↑↓</span> navigate <span class="kbd">return</span> open</span>
+        </div>
+      </div>
+      <div class="summon"><span>Summon from anywhere <span class="kbd">⌘ Shift Space</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== HOW IT WORKS ============================== -->
+<section class="section" id="how" data-memory="how" data-memory-title="how it works">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">Set up once. Then just work.</h2>
+      <p class="lede">There's nothing new to learn and no notes to take. Cortex sits in your menu bar and builds your memory as you go.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-vis">
+          <div class="perm">
+            <div><span class="sq"><svg class="i"><use href="#i-cmd"/></svg></span>Accessibility<em><svg class="i"><use href="#i-check"/></svg>Granted</em></div>
+            <div><span class="sq"><svg class="i"><use href="#i-pulse"/></svg></span>Input Monitoring<em><svg class="i"><use href="#i-check"/></svg>Granted</em></div>
+            <div><span class="sq"><svg class="i"><use href="#i-monitor"/></svg></span>Screen Recording<em><svg class="i"><use href="#i-check"/></svg>Granted</em></div>
+          </div>
+        </div>
+        <h3>Install and allow three permissions</h3>
+        <p>Each one has a single job, and you choose the apps and sites Cortex never sees.</p>
+      </div>
+      <div class="step">
+        <div class="step-vis col">
+          <div class="mbar"><svg class="i"><use href="#i-wave"/></svg><span class="on"><svg viewBox="0 0 200 200"><use href="#mark"/></svg></span><span data-live-clock></span></div>
+          <div class="mini-comp">
+            <header><svg viewBox="0 0 200 200"><use href="#mark"/></svg><div><b>Deep Flow</b><small>47 min · Xcode · notifications held</small></div><span class="tgl"></span></header>
+            <div class="tri"><div>Focus<b>86%</b></div><div>Saved<b>19.1 h</b></div><div>Redacted<b>37</b></div></div>
+          </div>
+        </div>
+        <h3>Work the way you already do</h3>
+        <p>Cortex observes quietly from the menu bar. Passwords, keys and blocked apps are filtered on your Mac.</p>
+      </div>
+      <div class="step">
+        <div class="step-vis col">
+          <div class="mini-hud">
+            <div class="q"><svg viewBox="0 0 200 200"><use href="#mark"/></svg>where was I?</div>
+            <div class="a"><small><svg class="i"><use href="#i-sparkles"/></svg>Answer · 0.04 s · on-device</small><p>You were wiring FTS5 search into Total Recall. One test fails on an empty query.</p></div>
+          </div>
+          <span class="summon-mini">Summon from anywhere <span class="kbd">⌘ Shift Space</span></span>
+        </div>
+        <h3>Ask, resume or hand it off</h3>
+        <p>Get answers, your resume point, or an agent for the loop you keep repeating.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PRIVACY (the dark band) ============================== -->
+<section class="night" id="privacy" data-memory="privacy" data-memory-title="the privacy playground">
+  <svg class="wall" viewBox="0 0 200 200" aria-hidden="true"><use href="#mark-thin"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">Try to leak a secret.</h2>
+      <p class="lede">Paste a fake API key, card number or token. On your Mac, Cortex runs these checks before anything is written to disk. This box runs the very same patterns, right here in your browser.</p>
+    </div>
+
+    <div class="priv-grid">
+      <div class="play">
+        <div class="play-in">
+          <h3><svg class="i"><use href="#i-keyboard"/></svg>You're typing in</h3>
+          <div class="ctx" role="group" aria-label="Pretend you're typing in">
+            <button type="button" data-ctx="terminal" aria-pressed="true"><svg class="i"><use href="#i-terminal"/></svg>Terminal</button>
+            <button type="button" data-ctx="slack" aria-pressed="false"><svg class="i"><use href="#i-msg"/></svg>Slack</button>
+            <button type="button" data-ctx="password" aria-pressed="false"><svg class="i"><use href="#i-lock"/></svg>A password field</button>
+            <button type="button" data-ctx="1password" aria-pressed="false"><svg class="i"><use href="#i-shield"/></svg>1Password</button>
+          </div>
+          <label class="sr-only" for="playInput">Text to filter</label>
+          <textarea id="playInput" spellcheck="false" autocomplete="off" placeholder="export OPENAI_API_KEY=sk-…"></textarea>
+          <input class="pw" id="playPw" type="password" autocomplete="new-password" placeholder="Type a pretend password" hidden aria-label="Pretend password">
+          <div class="samples"><span>Fill in a fake:</span>
+            <button type="button" data-sample="key">OpenAI key</button>
+            <button type="button" data-sample="gh">GitHub token</button>
+            <button type="button" data-sample="card">card number</button>
+            <button type="button" data-sample="bearer">bearer token</button>
+            <button type="button" data-sample="ssn">SSN</button>
+          </div>
+        </div>
+        <div class="play-out">
+          <h3><svg class="i"><use href="#i-db"/></svg>What Cortex writes to your vault</h3>
+          <div class="out-file" id="outFile">episodes/<span data-today>2026-10-28</span>/ep_terminal.md</div>
+          <div class="out-text" id="outText"><span class="ph">Start typing. Anything sensitive is masked before it lands here.</span></div>
+          <div class="out-sum" id="outSum"><span>Nothing written yet.</span></div>
+        </div>
+      </div>
+
+      <div class="pipe" id="pipe">
+        <div class="pipe-head">
+          <h3>Every moment takes the same route</h3>
+          <p>Including the ones from your visit. Scroll, click or type and watch it go through.</p>
+        </div>
+        <div class="pipe-track">
+          <div class="pipe-line" aria-hidden="true"><span class="pipe-spark" id="pipeSpark"></span></div>
+          <div class="stage" data-stage="0"><span class="dot"><svg class="i"><use href="#i-pulse"/></svg></span><h4>Raw event</h4><p>A click, keystroke, scroll, copy, screen text or voice.</p><span class="now" data-now>Waiting for you</span></div>
+          <div class="stage" data-stage="1"><span class="dot"><svg class="i"><use href="#i-lock"/></svg></span><h4><span>1.</span> Secure fields</h4><p>Password and secure inputs are dropped. Keys are never logged.</p><span class="now" data-now>—</span></div>
+          <div class="stage" data-stage="2"><span class="dot"><svg class="i"><use href="#i-eye"/></svg></span><h4><span>2.</span> Blocked apps</h4><p>1Password, Bitwarden, Keychain and your own list pause the observer.</p><span class="now" data-now>—</span></div>
+          <div class="stage" data-stage="3"><span class="dot"><svg class="i"><use href="#i-filter"/></svg></span><h4><span>3.</span> PII scrubber</h4><p>Card numbers, SSNs, API keys and bearer tokens are masked.</p><span class="now" data-now>—</span></div>
+          <div class="stage" data-stage="4"><span class="dot"><svg class="i"><use href="#i-db"/></svg></span><h4>Clean memory</h4><p>Written as Markdown to a private vault you own.</p><span class="now" data-now>—</span></div>
+        </div>
+      </div>
+
+      <div class="night-facts">
+        <div><svg class="i"><use href="#i-lock"/></svg><b>Processed on your Mac</b><p>Capture, filtering, transcription and search all run locally. Nothing raw leaves your Mac.</p></div>
+        <div><svg class="i"><use href="#i-db"/></svg><b>Markdown you own</b><p>Your memory syncs only to a private GitHub repository you control, append-only.</p></div>
+        <div><svg class="i"><use href="#i-pause"/></svg><b>Pause any time</b><p>One click in the menu bar stops observing. Blocked apps are never recorded at all.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== USE CASES ============================== -->
+<section class="section" id="use-cases" data-memory="cases" data-memory-title="the use cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">A day with a memory.</h2>
+      <p class="lede">The same Mac and the same apps, with nothing lost between them. Pick the kind of work that sounds like yours.</p>
+    </div>
+    <div class="cases">
+      <div class="roles" role="tablist" aria-label="Kinds of work" id="roles"></div>
+      <article class="story" id="story" role="tabpanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== GET IT ============================== -->
+<section class="section" id="get" data-memory="get" data-memory-title="the download">
+  <div class="wrap">
+    <div class="get">
+      <div class="dmg" id="dmg">
+        <div class="dmg-bar"><i></i><i></i><i></i><span>Cortex OS 1.0</span></div>
+        <div class="dmg-body" id="dmgBody">
+          <svg class="dmg-arrow" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 44 C 60 4, 140 4, 192 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M180 30 L193 41 L177 45" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="dmg-item dmg-app" id="dmgApp" tabindex="0" role="button" aria-label="Cortex OS app. Drag it to Applications, or press Enter.">
+            <img src="assets/img/app-icon-512.png" alt="" width="140" height="140" draggable="false">
+            <span>Cortex OS</span>
+          </div>
+          <div class="dmg-item" id="dmgFolderWrap">
+            <div class="folder" id="dmgFolder">
+              <svg viewBox="0 0 128 104" aria-hidden="true"><path d="M8 18a8 8 0 0 1 8-8h30l10 10h56a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#C9CED6"/><path d="M8 34a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#DDE0E5"/><g fill="none" stroke="#9AA1AC" stroke-width="4" stroke-linecap="round"><path d="M52 76 64 46l12 30"/><path d="M56 66h16"/></g></svg>
+            </div>
+            <span>Applications</span>
+          </div>
+          <div class="dmg-msg" id="dmgMsg">Drag Cortex into Applications</div>
+        </div>
+      </div>
+
+      <div class="get-copy">
+        <h2 class="h2">Get Cortex for your Mac.</h2>
+        <p class="lede" id="getLede">The Mac build isn't public yet. Leave your email and we'll send you the .dmg as soon as it's ready.</p>
+        <form class="waitlist" id="waitlist" novalidate>
+          <label for="wlEmail">Your email</label>
+          <div class="wl-row">
+            <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+            <button class="btn btn-ink" type="submit">Join the waitlist</button>
+          </div>
+          <p class="wl-help">We'll only use it to send you the download.</p>
+          <p class="wl-error" id="wlError" hidden></p>
+        </form>
+        <div class="wl-done" id="wlDone" hidden>
+          <span class="ok"><svg class="i"><use href="#i-check"/></svg></span>
+          <div><b>You're on the waitlist.</b><p>We'll email the .dmg to <span id="wlEmailEcho"></span> as soon as it's ready.</p></div>
+        </div>
+        <a class="btn btn-ink" id="dlBtn" href="#" hidden download><svg class="i"><use href="#i-download"/></svg>Download for macOS</a>
+        <div class="req">
+          <span><svg class="i"><use href="#i-monitor"/></svg>macOS 14 Sonoma or later</span>
+          <span><svg class="i"><use href="#i-db"/></svg>GitHub account to sync your vault (optional)</span>
+          <span><svg class="i"><use href="#i-offline"/></svg>Works offline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section class="section" id="faq" data-memory="faq" data-memory-title="the FAQ">
+  <div class="wrap">
+    <div class="faq">
+      <div class="faq-side">
+        <h2 class="h2">Questions, answered.</h2>
+        <p>Can't see yours? Ask Cortex the way you'd ask a person.</p>
+        <button class="btn btn-paper btn-sm faq-ask" type="button" data-ask=""><svg class="i"><use href="#i-sparkles"/></svg>Ask Cortex<span class="kbd-hint"><span class="kbd" data-modkey>⌘</span><span class="kbd">K</span></span></button>
+      </div>
+      <div class="qas" id="qas">
+        <details class="qa" data-q="Is this page really keeping notes on me?">
+          <summary>Is this page really keeping notes on me?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Yes, and only in this browser. It notes which parts you read, what you clicked and what you asked, the way Cortex notes your day. A short summary is kept in your browser's local storage so it can welcome you back. It never stores what you type or your email. Nothing it notes is sent anywhere: no analytics, no cookies, no third-party requests. The only thing this page ever sends is your email, and only if you join the waitlist.</p><p><button class="btn btn-paper btn-sm" type="button" data-forget>Forget my visit</button></p></div>
+        </details>
+        <details class="qa" data-q="What does Cortex record on my Mac?">
+          <summary>What does Cortex record on my Mac?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Clicks, typing and scrolling. The app and window in focus. On-screen text it can read through Accessibility. Clipboard copies, downloads, and meeting audio while you're on a call. Everything passes through the privacy filter before it's written.</p><p>Typing is grouped into phrases once you pause for about a second, and scrolling is grouped into half-second windows, so your memory reads like a log of what you did, not a keystroke dump.</p></div>
+        </details>
+        <details class="qa" data-q="Does anything leave my Mac?">
+          <summary>Does anything leave my Mac?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Capture, filtering, transcription, indexing and search all run on your Mac. The only thing that syncs is your cleaned memory, written as Markdown, to a private GitHub repository that you own and control. If you're offline, changes wait locally and push together when you reconnect.</p></div>
+        </details>
+        <details class="qa" data-q="How does it handle passwords and secrets?">
+          <summary>How does it handle passwords and secrets?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Three checks run in order, before anything touches disk:</p><ul><li><b>Secure fields.</b> When you're typing into a password or secure field, keys are dropped and the moment is logged as <code>[Secure Input Focused]</code>.</li><li><b>Blocked apps and sites.</b> 1Password, Bitwarden, KeePassXC, Keychain Access, Dashlane and NordPass pause the observer, along with any apps or sites you add.</li><li><b>PII scrubber.</b> Card numbers, SSNs, OpenAI, GitHub, AWS and Slack keys, and bearer tokens are replaced with tags like <code>[REDACTED_API_KEY]</code>.</li></ul></div>
+        </details>
+        <details class="qa" data-q="Why does it need Accessibility, Input Monitoring and Screen Recording?">
+          <summary>Why does it need Accessibility, Input Monitoring and Screen Recording?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Each one has a single job. <b>Accessibility</b> reads button labels and on-screen text, so each memory knows what you actually did. <b>Input Monitoring</b> notices clicks, typing rhythm and scrolling, never what you type into password or secure fields. <b>Screen Recording</b> captures small crops only when an app can't be read any other way. <b>Microphone</b> is used for meeting transcription.</p></div>
+        </details>
+        <details class="qa" data-q="Where is my memory stored, and can I read it?">
+          <summary>Where is my memory stored, and can I read it?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>In plain Markdown files you can open in any editor, with Obsidian-style links between them. Your vault has four folders: <code>episodes/</code> for what happened, <code>playbooks/</code> for workflows Cortex extracted, <code>daily_digests/</code> for readable day summaries and <code>analytics/</code> for metrics. Files are append-only and named by device and time, so several Macs can share one vault without merge conflicts.</p></div>
+        </details>
+        <details class="qa" data-q="Will it slow my Mac down?">
+          <summary>Will it slow my Mac down?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>It's built to stay out of the way. Cortex reads the accessibility tree first, which takes under 0.2 ms per element. It only captures a screen crop when an app can't be read that way, and it writes events in batches every 250 ms. Recent moments are searched from memory and older ones from a local SQLite full-text index.</p></div>
+        </details>
+        <details class="qa" data-q="What happens when I close the window?">
+          <summary>What happens when I close the window?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>The observer keeps running quietly in the menu bar, so your memory doesn't have gaps. You can pause it from the menu bar for an hour or for as long as you like, and blocked apps are never recorded at all.</p></div>
+        </details>
+        <details class="qa" data-q="Can Cortex do things for me?">
+          <summary>Can Cortex do things for me?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>When you repeat a workflow, Cortex can turn it into an agent, but it has to earn that. A new agent starts in <b>shadow mode</b>, predicting each step without acting. Once it matches you on 98% of 50 real runs, it moves to <b>supervised</b>, where it drafts and you approve with one click. Only then can you make it <b>autonomous</b>, and it still alerts you on exceptions.</p></div>
+        </details>
+        <details class="qa" data-q="Which languages can it transcribe?">
+          <summary>Which languages can it transcribe?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Meetings are transcribed on your Mac with WhisperKit, which supports more than 99 languages and detects the language automatically.</p></div>
+        </details>
+        <details class="qa" data-q="What do I need to run it?">
+          <summary>What do I need to run it?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>A Mac running macOS 14 Sonoma or later, plus a GitHub account if you want your vault synced. Without one, your memory stays in a local folder.</p></div>
+        </details>
+        <details class="qa" data-q="When can I download it?">
+          <summary>When can I download it?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>The Mac build isn't public yet. <a href="#get">Join the waitlist</a> and we'll email you the .dmg as soon as it's ready.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FINALE ============================== -->
+<section class="section" id="left-off" data-memory="finale" data-memory-title="where you left off">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">Here's where you left off.</h2>
+      <p class="lede">This is Cortex's answer to "where was I?", built from your visit. On your Mac, it's built from your whole day.</p>
+    </div>
+    <div class="leftoff">
+      <div class="lo-card">
+        <div class="lo-top"><span class="sq"><svg class="i"><use href="#i-history"/></svg></span><span>Where you left off</span><span class="pill" id="loPill">0 moments</span></div>
+        <p class="lo-text" id="loText">You just got here. Look around, and I'll write you a summary.</p>
+        <div class="lo-three">
+          <div><small>Focus</small><p id="loFocus">—</p></div>
+          <div><small>Status</small><p id="loStatus">—</p></div>
+          <div><small>Next step</small><p id="loNext">—</p></div>
+        </div>
+        <div class="lo-acts">
+          <a class="btn btn-ink" href="#get" id="loCta">Join the waitlist</a>
+          <button class="btn btn-paper" type="button" data-share><svg class="i"><use href="#i-share"/></svg>Share what it noticed</button>
+          <button class="btn btn-quiet" type="button" data-forget><svg class="i"><use href="#i-trash"/></svg>Forget my visit</button>
+        </div>
+      </div>
+      <div class="lo-card lo-file">
+        <header><svg class="i"><use href="#i-file"/></svg><span id="loPath">episodes/2026-10-28/ep_browser.md</span><button class="btn btn-paper btn-sm" type="button" id="loCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></header>
+        <div class="lo-md" id="loMd"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="lockup" href="#top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg><span class="word">cortex</span><span class="os">OS</span></a>
+        <p class="foot-line">A second brain that remembers, so you don't have to.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#tour">Product</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#use-cases">Use cases</a><a href="#faq">FAQ</a><a href="#get">Waitlist</a>
+      </nav>
+      <div class="foot-small">
+        <span id="footLedger">This page made no third-party requests.</span>
+        <span>© <span data-year>2026</span> Cortex OS · Made for macOS</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== VISIT MEMORY (menu bar companion, WF 09) ============================== -->
+<div class="rail-scrim" data-close-rail></div>
+<aside class="rail" id="rail" aria-label="What this page has noticed about your visit" aria-hidden="true">
+  <div class="rail-head">
+    <div class="rail-state">
+      <svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg>
+      <div><b id="railState">Arriving</b><small id="railSub">Observing this tab</small></div>
+      <button class="tgl" type="button" role="switch" aria-checked="true" id="pauseBtn" aria-label="Observing this visit"></button>
+    </div>
+    <div class="rail-counts">
+      <div>Moments<b data-count="moments">0</b></div>
+      <div>Masked<b data-count="redacted">0</b></div>
+      <div>Sent anywhere<b>0</b></div>
+    </div>
+    <div class="mindbar" id="mindbar" title="Where your attention went"></div>
+    <div class="rail-resume"><div class="lbl">Resume point</div><p id="railResume">You just arrived. I'll keep your place as you read.</p></div>
+  </div>
+  <div class="rail-title"><span>Your visit</span><span id="railSince"></span></div>
+  <div class="rail-log" id="railLog"><ol id="railList"></ol></div>
+  <div class="rail-tools">
+    <button type="button" data-ask="Where did I leave off?"><svg class="i"><use href="#i-sparkles"/></svg>Ask Cortex…<span class="kbd" data-modkey-k>⌘ K</span></button>
+    <button type="button" data-jump-finale><svg class="i"><use href="#i-history"/></svg>Where you left off</button>
+    <button type="button" data-forget><svg class="i"><use href="#i-trash"/></svg>Forget my visit</button>
+  </div>
+  <div class="rail-foot"><svg class="i"><use href="#i-shield"/></svg>Kept in this browser only<span class="ver">v1.0</span></div>
+</aside>
+
+<!-- ============================== COMMAND HUD OVERLAY ============================== -->
+<div class="hud-overlay" id="hudOverlay" aria-hidden="true">
+  <div class="hud" data-hud="overlay" role="dialog" aria-modal="true" aria-label="Ask Cortex">
+    <div class="hud-q">
+      <svg aria-hidden="true" viewBox="0 0 200 200"><use href="#mark"/></svg>
+      <label class="sr-only" for="overlayHudInput">Ask Cortex</label>
+      <input class="hud-input" id="overlayHudInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ask about Cortex, or about your visit">
+      <button class="kbd hud-esc" type="button" data-close-hud aria-label="Close">esc</button>
+    </div>
+    <div class="hud-ans" hidden>
+      <div class="hud-meta"><span class="lbl"><svg class="i"><use href="#i-sparkles"/></svg>Answer</span><span class="hud-stat"></span><span class="src"></span></div>
+      <p class="hud-text" aria-live="polite"></p>
+      <div class="hud-acts"></div>
+    </div>
+    <div class="hud-try">
+      <div class="hud-try-lbl">Try asking</div>
+      <div class="hud-list" role="listbox" aria-label="Suggested questions"></div>
+    </div>
+    <div class="hud-foot">
+      <svg class="i"><use href="#i-lock"/></svg>
+      <span>Searching your visit, the docs and Alex's demo day, on this device only</span>
+      <span class="keys"><span class="kbd">↑↓</span> navigate <span class="kbd">return</span> open</span>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/memory.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

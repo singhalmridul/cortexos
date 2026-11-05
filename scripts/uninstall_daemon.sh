@@ -13,6 +13,7 @@ echo "🗑️ Removing LaunchDaemon plist..."
 rm -f /Library/LaunchDaemons/com.cortex.observer.plist
 
 echo "🗑️ Removing binary..."
+rm -f /usr/local/bin/ObserverEngine
 rm -f /usr/local/bin/CortexObserver
 
 echo "✅ Cortex Observer Daemon completely uninstalled."

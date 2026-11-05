@@ -8,6 +8,9 @@ public struct CortexConfig: Codable, Sendable {
     public var syncIntervalSeconds: Int
     public var vaultPath: String
     public var autoCreateRepoIfMissing: Bool
+    public var audioLocale: String?
+    public var whisperModel: String?
+    public var micTranscriptionMode: String?
     
     enum CodingKeys: String, CodingKey {
         case githubToken = "github_token"
@@ -17,6 +20,9 @@ public struct CortexConfig: Codable, Sendable {
         case syncIntervalSeconds = "sync_interval_seconds"
         case vaultPath = "vault_path"
         case autoCreateRepoIfMissing = "auto_create_repo_if_missing"
+        case audioLocale = "audio_locale"
+        case whisperModel = "whisper_model"
+        case micTranscriptionMode = "mic_transcription_mode"
     }
     
     public init(
@@ -26,7 +32,10 @@ public struct CortexConfig: Codable, Sendable {
         branch: String = "main",
         syncIntervalSeconds: Int = 300,
         vaultPath: String = "~/Documents/CortexVault",
-        autoCreateRepoIfMissing: Bool = true
+        autoCreateRepoIfMissing: Bool = true,
+        audioLocale: String? = "auto",
+        whisperModel: String? = "openai_whisper-base",
+        micTranscriptionMode: String? = "when_in_use"
     ) {
         self.githubToken = githubToken
         self.repoOwner = repoOwner
@@ -35,6 +44,21 @@ public struct CortexConfig: Codable, Sendable {
         self.syncIntervalSeconds = syncIntervalSeconds
         self.vaultPath = vaultPath
         self.autoCreateRepoIfMissing = autoCreateRepoIfMissing
+        self.audioLocale = audioLocale
+        self.whisperModel = whisperModel
+        self.micTranscriptionMode = micTranscriptionMode
+    }
+    
+    public var resolvedAudioLocale: String {
+        return audioLocale ?? "auto"
+    }
+    
+    public var resolvedWhisperModel: String {
+        return whisperModel ?? "openai_whisper-base"
+    }
+    
+    public var resolvedMicTranscriptionMode: String {
+        return micTranscriptionMode ?? "when_in_use"
     }
     
     public var isTokenConfigured: Bool {
@@ -81,6 +105,18 @@ public struct CortexConfig: Codable, Sendable {
         }
         
         return finalConfig
+    }
+    
+    public func save() {
+        let fileManager = FileManager.default
+        let homeCortexDir = fileManager.homeDirectoryForCurrentUser.appendingPathComponent(".cortex", isDirectory: true)
+        try? fileManager.createDirectory(at: homeCortexDir, withIntermediateDirectories: true)
+        let configURL = homeCortexDir.appendingPathComponent("config.json")
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        if let data = try? encoder.encode(self) {
+            try? data.write(to: configURL, options: .atomic)
+        }
     }
     
     private static func tryDecode(at url: URL) -> CortexConfig? {

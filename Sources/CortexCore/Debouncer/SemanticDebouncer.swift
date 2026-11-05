@@ -10,6 +10,8 @@ public final class SemanticDebouncer: @unchecked Sendable {
     private var currentTypingAppName: String = ""
     private var currentTypingWindowTitle: String = ""
     private var lastTypingTimestamp: Date = Date()
+    private var typingStartTime: Date?
+    private var deletedCharactersCount: Int = 0
     private var typingTimer: Timer?
     
     // Scroll state
@@ -49,6 +51,10 @@ public final class SemanticDebouncer: @unchecked Sendable {
             currentTypingElement = element
         }
         
+        if typingStartTime == nil {
+            typingStartTime = Date()
+        }
+        
         // Enter (36) or Tab (48) key triggers immediate flush
         if keyCode == 36 || keyCode == 48 {
             if !character.isEmpty && character != "\r" && character != "\n" {
@@ -60,6 +66,7 @@ public final class SemanticDebouncer: @unchecked Sendable {
         
         // Backspace (51)
         if keyCode == 51 {
+            deletedCharactersCount += 1
             if !typingBuffer.isEmpty {
                 typingBuffer.removeLast()
             }
@@ -89,11 +96,18 @@ public final class SemanticDebouncer: @unchecked Sendable {
     private func flushTypingBufferLocked() {
         guard !typingBuffer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             typingBuffer = ""
+            deletedCharactersCount = 0
+            typingStartTime = nil
             return
         }
         
         let rawText = typingBuffer
+        let revisions = deletedCharactersCount
+        let duration = typingStartTime.map { Date().timeIntervalSince($0) }
+        
         typingBuffer = ""
+        deletedCharactersCount = 0
+        typingStartTime = nil
         typingTimer?.invalidate()
         typingTimer = nil
         
@@ -102,6 +116,7 @@ public final class SemanticDebouncer: @unchecked Sendable {
         let window = currentTypingWindowTitle
         
         let (sanitizedText, wasRedacted) = PrivacyFilter.shared.sanitizeText(rawText)
+        let friction = revisions >= 6 ? "High Revision (\(revisions) backspaces before submit)" : nil
         
         let action = ObservedAction(
             timestamp: lastTypingTimestamp,
@@ -110,7 +125,10 @@ public final class SemanticDebouncer: @unchecked Sendable {
             windowTitle: window,
             element: element,
             payload: sanitizedText,
-            isRedacted: wasRedacted
+            isRedacted: wasRedacted,
+            dwellDuration: duration,
+            revisionCount: revisions > 0 ? revisions : nil,
+            frictionFlag: friction
         )
         
         if let callback = onActionCommitted {

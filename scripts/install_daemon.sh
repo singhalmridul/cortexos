@@ -11,12 +11,12 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." >/dev/null 2>&1 && pwd )"
 cd "$DIR"
 
 echo "🔨 Building release binary..."
-swift build -c release
+swift build -c release --product ObserverEngine
 
-echo "📦 Installing binary to /usr/local/bin/CortexObserver..."
+echo "📦 Installing binary to /usr/local/bin/ObserverEngine..."
 mkdir -p /usr/local/bin
-cp .build/release/CortexObserver /usr/local/bin/CortexObserver
-chmod +x /usr/local/bin/CortexObserver
+cp .build/release/ObserverEngine /usr/local/bin/ObserverEngine
+chmod +x /usr/local/bin/ObserverEngine
 
 echo "⚙️ Installing LaunchDaemon to /Library/LaunchDaemons/com.cortex.observer.plist..."
 cp scripts/com.cortex.observer.plist /Library/LaunchDaemons/com.cortex.observer.plist

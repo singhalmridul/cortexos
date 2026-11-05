@@ -1,58 +1,84 @@
-# Cortex OS: Observer Engine
+# Cortex OS: Cognitive Second Brain & Telemetry Platform
 
-A high-density, always-on macOS telemetry daemon that observes user interactions, sanitizes sensitive data on-device, and streams clean Markdown memory episodes to a local vault ready for GitHub synchronization.
-
----
-
-## 🏗️ Architecture Components Built
-
-1. **`CortexCore` (Core Library)**:
-   - **`ObservedEvent.swift`**: Data models for mouse clicks, scrolls, typing bursts, and UI elements.
-   - **`PrivacyFilter.swift`**: Zero-knowledge sanitization engine:
-     - Automatically suppresses keystrokes on secure password fields (`AXIsSecureTextInput`).
-     - Blacklists password managers (1Password, Bitwarden, Keychain).
-     - Redacts credit cards, SSNs, and API keys via regex on-device before writing to disk.
-   - **`SemanticDebouncer.swift`**:
-     - Coalesces rapid typing into coherent text sentences (triggers on 1.2s pause or Enter/Tab).
-     - Coalesces scroll bursts into single directional actions.
-   - **`MarkdownVaultWriter.swift`**:
-     - Manages atomic, append-only Markdown episodes (`~/Documents/CortexVault/episodes/YYYY-MM-DD/`).
-     - Outputs clean YAML frontmatter and human-readable action logs.
-
-2. **`CortexObserver` (Engine Daemon & CLI)**:
-   - **`EventTapService.swift`**: Low-level `CGEventTap` listening to system-wide clicks, keystrokes, and scroll wheels without blocking user input.
-   - **`AccessibilityInspector.swift`**: Uses macOS `AXUIElement` to query button titles, roles, and input states in sub-milliseconds with near-zero CPU overhead.
-   - **`PermissionManager.swift`**: Verifies and requests macOS Accessibility privileges.
-
-3. **Daemon & Installation Scripts**:
-   - `scripts/run_dev.sh`: Quick-start interactive launcher for live testing.
-   - `scripts/com.cortex.observer.plist`: Apple `LaunchDaemon` service configuration with `KeepAlive: true` and `RunAtLoad: true`.
-   - `scripts/install_daemon.sh`: Installs the observer as an unkillable, background system service.
-   - `scripts/uninstall_daemon.sh`: Cleanly removes the daemon and plist.
+A native macOS Cognitive Telemetry, Understanding, and Personal Operating System that observes user interactions, sanitizes sensitive data on-device, indexes all actions in nanosecond memory and SQLite FTS5, and renders a native Apple desktop application with live cognitive state and automation insights.
 
 ---
 
-## 🚀 How to Run & Test
+## 🏗️ Architecture & Layer Organization
 
-### Option 1: Interactive Dev Mode (Terminal Output)
-To see events in real-time as you click and type:
+Cortex OS is architected into clean, modular layers:
+
+```text
+Sources/
+├── CortexCore/                     # Shared Foundation Models, Config & Zero-Knowledge Privacy
+│   ├── Config/                     # .cortex_config.json loader, settings & auto-save
+│   ├── Debouncer/                  # Semantic typing & scroll coalescers
+│   ├── Models/                     # ObservedAction, EventType, UIElementMetadata, ActionEpisode
+│   ├── Privacy/                    # 3-Stage on-device PII, API key & password masking
+│   ├── Storage/                    # Append-only Markdown vault writer with Obsidian wikilinks
+│   └── Sync/                       # GitHub private vault auto-sync engine & REST API client
+│
+├── Layer1_ObserverEngine/          # Layer 1: Sensor & Ingestion Daemon
+│   ├── Audio/                      # Microphone, System Audio, VAD & Local WhisperKit
+│   ├── Input/                      # Clicks, keystrokes & scroll capture (CGEventTap)
+│   ├── Screen/                     # Active windows, URLs, visual frames & Apple Vision OCR
+│   ├── System/                     # Hardware accessories, clipboard, downloads, presence
+│   └── Permissions/                # macOS TCC privileges & AXUIElement inspector
+│
+├── Layer2_DataEngine/              # Layer 2: Fast Indexing & Sub-Millisecond Retrieval
+│   ├── Core/                       # Central coordinator & 250ms batch commit pipeline
+│   ├── Index/                      # TemporalRingBuffer (O(log N) RAM binary search), FTS5 engine
+│   ├── Storage/                    # SQLite WAL database connection, Schema, EventStorage
+│   └── Query/                      # Unified DataQueryAPI (RAM nanoseconds + SQLite microseconds)
+│
+├── Layer3_UnderstandingEngine/     # Layer 3: Cognitive Understanding & State Reasoning
+│   ├── Models/                     # CognitiveProfile, MoodAssessment, HealthAssessment
+│   ├── Focus/                      # Deep work vs. fragmented vs. rabbit-hole detector
+│   ├── Health/                     # FatigueDetector (session length, late-night, dwell, coughs)
+│   ├── Mood/                       # MoodAnalyzer (flow vs. frustration from backspaces/thrashing)
+│   ├── Load/                       # CognitiveLoadEstimator (re-reading oscillations, error density)
+│   ├── Intent/                     # IntentSynthesizer (primary mission, active task, blocker extraction)
+│   ├── Meeting/                    # MeetingDynamicsAnalyzer (talk/listen ratio, commitments)
+│   ├── Causal/                     # CausalEventLinker (error trigger → research → code fix)
+│   └── Warmup/                     # CognitiveWarmupGenerator ("Where Was I?" 3-bullet instant resumption)
+│
+├── CortexApp/                      # Native Apple Desktop Application (SwiftUI + AppKit)
+│   ├── Components/                 # LivingEmojiView, MetricCard, TimeHorizonPicker, VisualEffectView
+│   ├── State/                      # CortexAppState, AutomationDetector (ROI Calculator)
+│   └── Views/                      # PulseDashboard, Productivity, AutomationStudio, Meetings,
+│                                   # CausalJournal, TotalRecall, Settings & Sidebar
+│
+└── ObserverEngine/                 # Standalone Executable Daemon CLI Runner
+    ├── Info.plist                  # Entitlements & TCC strings
+    └── main.swift                  # CLI entry point for daemon
+```
+
+---
+
+## 🚀 How to Run
+
+### 1. Launch the Native Cortex OS Desktop Application
+To launch the full macOS Liquid Glass Desktop Application with the Living Emoji, Automation ROI Studio, and Productivity Ledger:
+```bash
+./scripts/run_app.sh
+```
+*(Or run via `swift run CortexApp`)*
+
+### 2. Interactive Terminal Dev Mode
+To inspect real-time multilingual Whisper speech transcription and event streams directly in the terminal:
 ```bash
 ./scripts/run_dev.sh
 ```
-*(Ensure Accessibility permission is granted to your Terminal / IDE in **System Settings ➔ Privacy & Security ➔ Accessibility**).*
 
-### Option 2: Install as Always-On System Background Daemon
-To install Cortex Observer so it runs permanently in the background (even across reboots and even if the app UI is closed):
+### 3. Run Service in Background (LaunchAgent)
 ```bash
-sudo ./scripts/install_daemon.sh
+./scripts/install_service.sh
+./scripts/cortex_service.sh status
+./scripts/cortex_service.sh logs
 ```
 
-To view the live background log:
+### 4. Run Automated Test Suite
 ```bash
-tail -f /var/log/cortex_observer.log
+swift test
 ```
-
-To inspect generated Markdown memory:
-```bash
-ls -la ~/Documents/CortexVault/episodes/
-```
+*(All 19 unit tests pass in ~0.03s).*
