@@ -21,12 +21,14 @@
 
 ---
 
+[Setup Guide](docs/SETUP_GUIDE.md) •
 [Features](#-key-capabilities) •
 [Architecture](#-system-architecture) •
+[Tech Stack](docs/TECH_STACK.md) •
 [Privacy Shield](#-zero-knowledge-privacy-by-construction) •
 [Quick Start](#-quick-start--how-to-run) •
 [Keyboard Shortcuts](#-keyboard-shortcuts) •
-[Documentation](#-documentation) •
+[Documentation](#-documentation--knowledge-base) •
 [Collaborators](#-authors--core-collaborators)
 
 ---
@@ -163,6 +165,22 @@ Sources/
 
 ---
 
+## 🛠️ Tech Stack at a Glance
+
+For full architectural rationale and version specs, see **[docs/TECH_STACK.md](docs/TECH_STACK.md)**.
+
+| Category | Technologies Used |
+| :--- | :--- |
+| **Core Systems Language** | **Swift 5.10+ / 6.x** (Native, memory-safe, Apple Silicon optimized with Swift Concurrency) |
+| **UI & Visual Presentation** | **SwiftUI**, **AppKit**, **Combine**, Apple Liquid Glass materials (`NSVisualEffectView`) |
+| **System Sensing & Ingestion** | **`CGEventTap`** (Mach ports), **`AXUIElement`** ($<0.2\text{ms}$ accessibility tree), **`ScreenCaptureKit`** |
+| **On-Device Local AI & OCR** | **WhisperKit** (Argmax ASR on Apple Neural Engine), **Apple Vision Framework** (`VNRecognizeTextRequest`) |
+| **Fast Indexing & Storage** | **`TemporalRingBuffer`** ($<50\text{ns}$ RAM binary search), **SQLite WAL** ($250\text{ms}$ batching), **FTS5** (BM25 full-text) |
+| **Sovereign Vault & Sync** | **Obsidian Markdown** (with `[[Wikilinks]]`), **LibGit2 / Git 2.x** private GitHub synchronization |
+| **Diagnostics & Service Mgmt** | **`SMAppService`**, **`launchd`** LaunchAgents, **`doctor.sh`** diagnostic CLI |
+
+---
+
 ## 🔒 Zero-Knowledge Privacy by Construction
 
 No unsanitized data ever touches disk or GitHub. Everything passes through a **3-stage on-device pipeline**:
@@ -284,13 +302,20 @@ apps: [[Xcode]] [[Stack Overflow]] [[Terminal]]
 
 ---
 
-## 📖 Documentation
+## 📖 Documentation & Knowledge Base
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Comprehensive technical architecture, subsystem mechanics, and design blueprints
-- [CORTEX_SYSTEM_SPECIFICATION.md](CORTEX_SYSTEM_SPECIFICATION.md) — Product specification, MDM enterprise deployment, and agent staging pipeline
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow, code formatting, and pull request checklist
-- [SECURITY.md](SECURITY.md) — Security policy, vulnerability disclosure, and Zero-Knowledge verification
-- [LICENSE](LICENSE) — MIT License
+| Document | Purpose & Contents |
+| :--- | :--- |
+| **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** | **Zero-to-One Setup Guide**: Complete instructions to install, build, configure permissions, and run Cortex OS from scratch on any macOS system. |
+| **[docs/TECH_STACK.md](docs/TECH_STACK.md)** | **Tech Stack & Inventory**: Detailed breakdown of every language, Apple API, machine learning model, database, and protocol used. |
+| **[docs/FUNCTIONAL_SPECIFICATION.md](docs/FUNCTIONAL_SPECIFICATION.md)** | **Functional Knowledge**: Complete manual for all 10 desktop views, Command HUD (`⌘+Shift+Space`), Living Emoji, and workflows. |
+| **[docs/API_REFERENCE.md](docs/API_REFERENCE.md)** | **Swift API Reference**: Complete interfaces, protocols, and data models across `CortexCore`, `ObserverEngine`, `DataEngine`, and `UnderstandingEngine`. |
+| **[ARCHITECTURE.md](ARCHITECTURE.md)** | **Technical Architecture**: Subsystem blueprints, Mach port event taps, binary search ring buffers, and cognitive formulas. |
+| **[CORTEX_SYSTEM_SPECIFICATION.md](CORTEX_SYSTEM_SPECIFICATION.md)** | **Enterprise Fleet Specification**: MDM `.mobileconfig` payloads, Jamf/Kandji deployment, and agent staging pipeline. |
+| **[scripts/doctor.sh](scripts/doctor.sh)** | **Environment Diagnostic Doctor**: Run `./scripts/doctor.sh` to automatically verify toolchains, permissions, and test suites. |
+| **[CONTRIBUTING.md](CONTRIBUTING.md)** | Contribution guide, code standards, and pull request checklist. |
+| **[SECURITY.md](SECURITY.md)** | Security policy, vulnerability reporting, and Zero-Knowledge verification guarantees. |
+| **[LICENSE](LICENSE)** | Open-source MIT License. |
 
 ---
 
