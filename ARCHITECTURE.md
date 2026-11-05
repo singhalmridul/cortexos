@@ -155,3 +155,4 @@ The desktop interface (`CortexApp`) is implemented in pure SwiftUI and AppKit:
 - **RAM Query Latency**: $< 50\text{ ns}$
 - **FTS5 Search Latency**: $< 2\text{ ms}$
 - **Zero Disk Thrash**: 250ms batched commits in SQLite WAL mode
+

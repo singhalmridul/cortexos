@@ -84,3 +84,4 @@ If you add new cognitive metrics, search strategies, or privacy redactions, add 
 2. Write clean, readable Swift code with clear commit messages following Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `test:`).
 3. Ensure all tests pass.
 4. Submit a Pull Request targeting `main`.
+

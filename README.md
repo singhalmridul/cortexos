@@ -26,7 +26,8 @@
 [Privacy Shield](#-zero-knowledge-privacy-by-construction) •
 [Quick Start](#-quick-start--how-to-run) •
 [Keyboard Shortcuts](#-keyboard-shortcuts) •
-[Documentation](#-documentation)
+[Documentation](#-documentation) •
+[Collaborators](#-authors--core-collaborators)
 
 ---
 
@@ -293,7 +294,18 @@ apps: [[Xcode]] [[Stack Overflow]] [[Terminal]]
 
 ---
 
+## 👥 Authors & Core Collaborators
+
+Cortex OS is architected and built by:
+
+| Collaborator | GitHub | Role |
+| :--- | :--- | :--- |
+| **Mridul Singhal** | [@singhalmridul](https://github.com/singhalmridul) | Architecture, Telemetry Ingestion, DataEngine & Privacy Filters |
+| **Simran Agarwal** | [@officialsimranagarwal](https://github.com/officialsimranagarwal) | Product Design, UI/UX System, Cognitive Intelligence & Workflows |
+
+---
+
 ## 📄 License
 
-Cortex OS is open-source software licensed under the [MIT License](LICENSE).
-Copyright © 2026 Mridul Singhal.
+Cortex OS is open-source software licensed under the [MIT License](LICENSE).  
+Copyright © 2026 Mridul Singhal, Simran Agarwal.

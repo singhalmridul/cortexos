@@ -39,3 +39,4 @@ If you discover a security vulnerability or a privacy leak bypass (e.g. an unmas
 - **Initial Response**: Within 24 hours.
 - **Triage & Patch Estimate**: Within 72 hours.
 - **Coordinated Disclosure**: Fix released via git patch and release tag.
+
